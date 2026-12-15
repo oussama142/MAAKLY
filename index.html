@@ -6,14 +6,19 @@
 <title>MAAKLY - ديما معاك</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#f0f2f5}
-.top{background:linear-gradient(90deg,#1877f2,#8b3dff);color:#fff;padding:14px;text-align:center;font-size:24px;font-weight:bold}
+body{margin:0;background:#f0f2f5;padding-bottom:80px}
+.top{background:linear-gradient(90deg,#1877f2,#8b3dff);color:#fff;padding:14px;text-align:center;font-size:26px;font-weight:bold;position:sticky;top:0;z-index:10}
 .box{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}
 input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
 button{width:100%;padding:13px;border:0;border-radius:10px;background:#1877f2;color:#fff;font-size:17px;font-weight:bold;margin-top:6px}
 button.green{background:#42b72a}
+button.gray{background:#666}
 .post{background:#fff;margin:12px;padding:14px;border-radius:14px}
+.reel{background:#000;color:#fff;margin:12px;border-radius:14px;padding:40px 14px;text-align:center}
 .hidden{display:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:20}
+.nav div{flex:1;text-align:center;padding:10px 0;font-size:13px}
+.nav div.active{color:#1877f2;font-weight:bold}
 </style>
 </head>
 <body>
@@ -36,7 +41,7 @@ button.green{background:#42b72a}
   <input id="reg_email" placeholder="الإيميل">
   <input id="reg_password" type="password" placeholder="كلمة السر">
   <button class="green" onclick="doRegister()">تسجيل</button>
-  <button onclick="showLogin()">عندي حساب</button>
+  <button class="gray" onclick="showLogin()">عندي حساب</button>
 </div>
 
 <!-- الرئيسية -->
@@ -44,10 +49,27 @@ button.green{background:#42b72a}
   <div class="box">
     <h3 id="welcome"></h3>
     <input id="postText" placeholder="بم تفكر؟">
-    <button onclick="addPost()">نشر</button>
-    <button onclick="logout()" style="background:#666">خروج</button>
+    <button onclick="addPost()">نشر المنشور</button>
   </div>
   <div id="feed"></div>
+</div>
+
+<!-- الريلز -->
+<div id="reelsPage" class="hidden">
+  <div class="reel"><h2>⚽ رياضة</h2><p>فيديو مجاني بلا حقوق</p><button onclick="like(this)">❤️ أعجبني</button></div>
+  <div class="reel"><h2>😂 ضحك</h2><p>فيديو مجاني بلا حقوق</p><button onclick="like(this)">❤️ أعجبني</button></div>
+  <div class="reel"><h2>🍲 طبخ</h2><p>فيديو مجاني بلا حقوق</p><button onclick="like(this)">❤️ أعجبني</button></div>
+  <div class="reel"><h2>📰 أخبار</h2><p>فيديو مجاني بلا حقوق</p><button onclick="like(this)">❤️ أعجبني</button></div>
+</div>
+
+<!-- الأسفل -->
+<div id="bottomNav" class="nav hidden">
+  <div class="active" onclick="showTab('home',this)">🏠<br>الرئيسية</div>
+  <div onclick="showTab('reelsPage',this)">🎬<br>الريلز</div>
+  <div onclick="showTab('home',this)">🛒<br>ماركت</div>
+  <div onclick="showTab('home',this)">💬<br>الدردشات</div>
+  <div onclick="showTab('home',this)">🔔<br>إشعارات</div>
+  <div onclick="showTab('home',this)">😎<br>أنا</div>
 </div>
 
 <script>
@@ -57,51 +79,64 @@ function showReg(){ document.getElementById('loginBox').classList.add('hidden');
 function showLogin(){ document.getElementById('regBox').classList.add('hidden'); document.getElementById('loginBox').classList.remove('hidden'); }
 
 async function doRegister(){
-  const name = document.getElementById('reg_name').value;
-  const email = document.getElementById('reg_email').value;
-  const password = document.getElementById('reg_password').value;
-  const res = await fetch(API + '/api/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name,email,password})});
-  const d = await res.json();
-  if(!d.ok){ alert(d.msg); return; }
-  alert('تسجلتي! دابا دخول');
-  showLogin();
+  const name=document.getElementById('reg_name').value;
+  const email=document.getElementById('reg_email').value;
+  const password=document.getElementById('reg_password').value;
+  const res=await fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password})});
+  const d=await res.json();
+  if(!d.ok){alert(d.msg);return;}
+  alert('تسجلتي! دابا دخول'); showLogin();
 }
 
 async function doLogin(){
-  const email = document.getElementById('email').value;
-  const password = document.getElementById('password').value;
-  const res = await fetch(API + '/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email,password})});
-  const d = await res.json();
-  if(!d.ok){ alert(d.msg); return; }
-  localStorage.setItem('maakly_user', JSON.stringify(d.user));
+  const email=document.getElementById('email').value;
+  const password=document.getElementById('password').value;
+  const res=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  const d=await res.json();
+  if(!d.ok){alert(d.msg);return;}
+  localStorage.setItem('maakly_user',JSON.stringify(d.user));
   showHome();
 }
 
 function showHome(){
-  const user = JSON.parse(localStorage.getItem('maakly_user') || 'null');
+  const user=JSON.parse(localStorage.getItem('maakly_user')||'null');
   if(!user) return;
   document.getElementById('loginBox').classList.add('hidden');
   document.getElementById('regBox').classList.add('hidden');
   document.getElementById('home').classList.remove('hidden');
-  document.getElementById('welcome').innerText = 'مرحبا ' + user.name + ' ❤️';
+  document.getElementById('bottomNav').classList.remove('hidden');
+  document.getElementById('welcome').innerText='مرحبا '+user.name+' ❤️';
   loadFeed();
 }
 
 function logout(){ localStorage.removeItem('maakly_user'); location.reload(); }
 
-function addPost(){
-  const t = document.getElementById('postText').value;
-  if(!t) return;
-  const user = JSON.parse(localStorage.getItem('maakly_user'));
-  const div = document.createElement('div');
-  div.className = 'post';
-  div.innerHTML = '<b>'+user.name+'</b><p>'+t+'</p>';
-  document.getElementById('feed').prepend(div);
-  document.getElementById('postText').value = '';
+function showTab(id,el){
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('reelsPage').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.nav div').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
 }
 
+function addPost(){
+  const t=document.getElementById('postText').value;
+  if(!t) return;
+  const user=JSON.parse(localStorage.getItem('maakly_user'));
+  const div=document.createElement('div');
+  div.className='post';
+  div.innerHTML='<b>'+user.name+' ✅</b><p>'+t+'</p><button onclick="like(this)">❤️ أعجبني</button>';
+  document.getElementById('feed').prepend(div);
+  document.getElementById('postText').value='';
+}
+
+function like(btn){ btn.innerText='💙 تم الإعجاب'; }
+
 function loadFeed(){
-  document.getElementById('feed').innerHTML = '<div class="post"><b>رياضة المغرب ✅</b><p>مرحبا بيك في MAAKLY - ديما معاك ⚽</p></div>';
+  document.getElementById('feed').innerHTML=
+  '<div class="post"><b>رياضة المغرب ✅</b><p>مرحبا بيك في MAAKLY - ديما معاك ⚽</p><button onclick="like(this)">❤️ أعجبني</button></div>'+
+  '<div class="post"><b>شهيوات داري ✅</b><p>طاجين اليوم 🍲</p><button onclick="like(this)">❤️ أعجبني</button></div>'+
+  '<div class="post"><b>ضحك بلا حدود ✅</b><p>ضحك معانا 😂</p><button onclick="like(this)">❤️ أعجبني</button></div>';
 }
 
 showHome();
