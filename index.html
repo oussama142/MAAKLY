@@ -3,143 +3,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAAKLY - ديما معاك</title>
+<title>MAAKLY V2 - ديما معاك</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#f0f2f5;padding-bottom:80px}
-.top{background:linear-gradient(90deg,#1877f2,#8b3dff);color:#fff;padding:14px;text-align:center;font-size:26px;font-weight:bold;position:sticky;top:0;z-index:10}
-.box{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}
-input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#1877f2;color:#fff;font-size:17px;font-weight:bold;margin-top:6px}
-button.green{background:#42b72a}
-button.gray{background:#666}
-.post{background:#fff;margin:12px;padding:14px;border-radius:14px}
-.reel{background:#000;color:#fff;margin:12px;border-radius:14px;padding:40px 14px;text-align:center}
+body{margin:0;background:#fff;padding-bottom:90px}
+.logo{font-size:42px;font-weight:900;background:linear-gradient(90deg,#1877f2,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;margin:20px 0 5px}
+.slogan{text-align:center;color:#888;margin-bottom:20px}
+.card{background:#fff;margin:10px 14px;padding:14px;border-radius:20px;box-shadow:0 4px 20px #0001;border:1px solid #f0f0f0}
+input{width:100%;padding:14px;margin:8px 0;border:2px solid #eee;border-radius:14px;font-size:16px;outline:none}
+input:focus{border-color:#1877f2}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#1877f2,#8b3dff);color:#fff;font-size:17px;font-weight:bold;margin-top:8px}
+.btn2{background:#00c853}
+.btn3{background:#333}
+.storyRow{display:flex;gap:10px;overflow-x:auto;padding:5px 14px}
+.story{min-width:78px;height:120px;border-radius:16px;color:#fff;padding:8px;display:flex;align-items:flex-end;font-weight:bold}
+.postImg{height:180px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:50px;color:#fff;margin:10px 0}
+.actions{display:flex;gap:8px}
+.actions button{flex:1;padding:10px;border:0;border-radius:10px;background:#f0f2f5;font-weight:bold}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);display:flex;border-top:1px solid #eee;padding:8px 0;z-index:99}
+.bottom div{flex:1;text-align:center;font-size:22px}
+.bottom div span{font-size:11px;display:block}
+.bottom div.on{color:#1877f2;transform:translateY(-4px)}
 .hidden{display:none}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:20}
-.nav div{flex:1;text-align:center;padding:10px 0;font-size:13px}
-.nav div.active{color:#1877f2;font-weight:bold}
+.reelFull{height:70vh;background:#111;color:#fff;border-radius:20px;margin:12px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.avatar{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;vertical-align:middle}
 </style>
 </head>
 <body>
 
-<div class="top">MAAKLY</div>
-
-<!-- الدخول -->
-<div id="loginBox" class="box">
-  <h2 style="text-align:center">تسجيل الدخول</h2>
-  <input id="email" placeholder="الإيميل">
-  <input id="password" type="password" placeholder="كلمة السر">
-  <button onclick="doLogin()">دخول</button>
-  <button class="green" onclick="showReg()">حساب جديد</button>
-</div>
-
-<!-- التسجيل -->
-<div id="regBox" class="box hidden">
-  <h2 style="text-align:center">حساب جديد</h2>
-  <input id="reg_name" placeholder="الاسم الكامل">
-  <input id="reg_email" placeholder="الإيميل">
-  <input id="reg_password" type="password" placeholder="كلمة السر">
-  <button class="green" onclick="doRegister()">تسجيل</button>
-  <button class="gray" onclick="showLogin()">عندي حساب</button>
-</div>
-
-<!-- الرئيسية -->
-<div id="home" class="hidden">
-  <div class="box">
-    <h3 id="welcome"></h3>
-    <input id="postText" placeholder="بم تفكر؟">
-    <button onclick="addPost()">نشر المنشور</button>
+<!-- LOGIN V2 -->
+<div id="pageLogin">
+  <div class="logo">MAAKLY</div>
+  <div class="slogan">ديما معاك ❤️</div>
+  <div class="card">
+    <h3 style="text-align:center;margin:0">مرحبا بيك 👋</h3>
+    <p style="text-align:center;color:#888;font-size:13px">دخول لحسابك الخاص</p>
+    <input id="l_email" placeholder="📧 الإيميل ديالك">
+    <input id="l_pass" type="password" placeholder="🔒 كلمة السر">
+    <button class="btn" onclick="loginV2()">دخول ➜</button>
+    <button class="btn btn2" onclick="show('pageReg')">✨ حساب جديد</button>
   </div>
-  <div id="feed"></div>
 </div>
 
-<!-- الريلز -->
-<div id="reelsPage" class="hidden">
-  <div class="reel"><h2>⚽ رياضة</h2><p>فيديو مجاني بلا حقوق</p><button onclick="like(this)">❤️ أعجبني</button></div>
-  <div class="reel"><h2>😂 ضحك</h2><p>فيديو مجاني بلا حقوق</p><button onclick="like(this)">❤️ أعجبني</button></div>
-  <div class="reel"><h2>🍲 طبخ</h2><p>فيديو مجاني بلا حقوق</p><button onclick="like(this)">❤️ أعجبني</button></div>
-  <div class="reel"><h2>📰 أخبار</h2><p>فيديو مجاني بلا حقوق</p><button onclick="like(this)">❤️ أعجبني</button></div>
+<!-- REGISTER V2 -->
+<div id="pageReg" class="hidden">
+  <div class="logo">MAAKLY</div>
+  <div class="slogan">أنشئ حسابك الخاص</div>
+  <div class="card">
+    <input id="r_name" placeholder="👤 الاسم الكامل">
+    <input id="r_email" placeholder="📧 الإيميل">
+    <input id="r_pass" type="password" placeholder="🔒 كلمة سر قوية">
+    <button class="btn btn2" onclick="registerV2()">تسجيل ✅</button>
+    <button class="btn btn3" onclick="show('pageLogin')">عندي حساب</button>
+  </div>
 </div>
 
-<!-- الأسفل -->
-<div id="bottomNav" class="nav hidden">
-  <div class="active" onclick="showTab('home',this)">🏠<br>الرئيسية</div>
-  <div onclick="showTab('reelsPage',this)">🎬<br>الريلز</div>
-  <div onclick="showTab('home',this)">🛒<br>ماركت</div>
-  <div onclick="showTab('home',this)">💬<br>الدردشات</div>
-  <div onclick="showTab('home',this)">🔔<br>إشعارات</div>
-  <div onclick="showTab('home',this)">😎<br>أنا</div>
+<!-- HOME V2 -->
+<div id="pageHome" class="hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px">
+    <b style="font-size:24px;color:#1877f2">MAAKLY</b>
+    <span>🔍 &nbsp; 💬<b style="background:red;color:#fff;border-radius:50%;padding:2px 6px;font-size:11px">+9</b> &nbsp; ☰</span>
+  </div>
+  <div class="card"><b id="helloUser"></b><br><br>
+    <input id="postInput" placeholder="بم تفكر اليوم؟ 🤔">
+    <button class="btn" onclick="publishV2()">نشر 🚀</button>
+    <button class="btn btn3" onclick="logoutV2()">خروج</button>
+  </div>
+  <h3 style="padding:0 14px">ستوريات 📸</h3>
+  <div class="storyRow">
+    <div class="story" style="background:linear-gradient(180deg,#1877f2,#8b3dff)">➕<br>ستوري ديالي</div>
+    <div class="story" style="background:linear-gradient(180deg,#f59e0b,#ef4444)">⚽<br>رياضة</div>
+    <div class="story" style="background:linear-gradient(180deg,#ec4899,#8b3dff)">😂<br>ضحك</div>
+    <div class="story" style="background:linear-gradient(180deg,#00c853,#00bcd4)">🍲<br>طبخ</div>
+    <div class="story" style="background:linear-gradient(180deg,#333,#666)">🎬<br>أفلام</div>
+  </div>
+  <h3 style="padding:0 14px">المنشورات 🔥</h3>
+  <div id="feedV2"></div>
+</div>
+
+<!-- REELS V2 -->
+<div id="pageReels" class="hidden">
+  <div class="reelFull" style="background:linear-gradient(180deg,#111,#1877f2)">
+    <div><span class="avatar" style="background:#ec4899">R</span> <b>رياضة المغرب ✅</b> <button style="width:auto;padding:6px 14px;border-radius:20px;border:1px solid #fff;background:transparent;color:#fff">متابعة</button></div>
+    <h3>هدف رائع ⚽🔥 #رياضة #المغرب</h3>
+    <p>❤️ 12K &nbsp; 💬 1.2K &nbsp; ↗️ 800</p>
+  </div>
+  <div class="reelFull" style="background:linear-gradient(180deg,#111,#ec4899)">
+    <div><span class="avatar" style="background:#f59e0b">D</span> <b>ضحك بلا حدود ✅</b></div>
+    <h3>ضحك حتى تبكي 😂😂</h3>
+    <p>❤️ 25K &nbsp; 💬 3K &nbsp; ↗️ 2K</p>
+  </div>
+</div>
+
+<!-- PROFILE V2 -->
+<div id="pageProfile" class="hidden">
+  <div class="card" style="text-align:center">
+    <div class="avatar" style="width:90px;height:90px;font-size:32px;background:linear-gradient(90deg,#1877f2,#8b3dff)" id="profileAvatar">M</div>
+    <h2 id="profileName">MAAKLY</h2>
+    <p style="color:#888">1.2K متابع • 850 متابعة</p>
+    <button class="btn">تعديل البروفايل ✏️</button>
+  </div>
+  <div class="card"><b>منشوراتي 📝</b><p>هنا غادي يبانو المنشورات ديالك بوحدك</p></div>
+</div>
+
+<div id="navV2" class="bottom hidden">
+  <div class="on" onclick="tabV2('pageHome',this)">🏠<span>الرئيسية</span></div>
+  <div onclick="tabV2('pageReels',this)">🎬<span>الريلز</span></div>
+  <div onclick="tabV2('pageHome',this)">🛒<span>ماركت</span></div>
+  <div onclick="tabV2('pageHome',this)">💬<span>الدردشات</span></div>
+  <div onclick="tabV2('pageProfile',this)">😎<span>أنا</span></div>
 </div>
 
 <script>
-const API = 'https://maakly-server.onrender.com';
-
-function showReg(){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('regBox').classList.remove('hidden'); }
-function showLogin(){ document.getElementById('regBox').classList.add('hidden'); document.getElementById('loginBox').classList.remove('hidden'); }
-
-async function doRegister(){
-  const name=document.getElementById('reg_name').value;
-  const email=document.getElementById('reg_email').value;
-  const password=document.getElementById('reg_password').value;
-  const res=await fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password})});
-  const d=await res.json();
-  if(!d.ok){alert(d.msg);return;}
-  alert('تسجلتي! دابا دخول'); showLogin();
+const API='https://maakly-server.onrender.com';
+function show(id){
+  ['pageLogin','pageReg','pageHome','pageReels','pageProfile'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if(id==='pageHome'||id==='pageReels'||id==='pageProfile') document.getElementById('navV2').classList.remove('hidden');
+  else document.getElementById('navV2').classList.add('hidden');
 }
-
-async function doLogin(){
-  const email=document.getElementById('email').value;
-  const password=document.getElementById('password').value;
-  const res=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
-  const d=await res.json();
+function tabV2(id,el){
+  show(id);
+  document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('on'));
+  el.classList.add('on');
+}
+async function registerV2(){
+  const name=document.getElementById('r_name').value;
+  const email=document.getElementById('r_email').value;
+  const password=document.getElementById('r_pass').value;
+  const r=await fetch(API+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password})});
+  const d=await r.json();
+  if(!d.ok){alert(d.msg);return;}
+  alert('مبروك! تسجلتي ✅ دابا دخول'); show('pageLogin');
+}
+async function loginV2(){
+  const email=document.getElementById('l_email').value;
+  const password=document.getElementById('l_pass').value;
+  const r=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  const d=await r.json();
   if(!d.ok){alert(d.msg);return;}
   localStorage.setItem('maakly_user',JSON.stringify(d.user));
-  showHome();
+  openHomeV2();
 }
-
-function showHome(){
-  const user=JSON.parse(localStorage.getItem('maakly_user')||'null');
-  if(!user) return;
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('regBox').classList.add('hidden');
-  document.getElementById('home').classList.remove('hidden');
-  document.getElementById('bottomNav').classList.remove('hidden');
-  document.getElementById('welcome').innerText='مرحبا '+user.name+' ❤️';
-  loadFeed();
+function openHomeV2(){
+  const u=JSON.parse(localStorage.getItem('maakly_user')||'null');
+  if(!u) return;
+  document.getElementById('helloUser').innerText='مرحبا '+u.name+' ❤️';
+  document.getElementById('profileName').innerText=u.name;
+  document.getElementById('profileAvatar').innerText=u.name[0].toUpperCase();
+  show('pageHome');
+  document.getElementById('feedV2').innerHTML=
+  '<div class="card"><span class="avatar" style="background:#1877f2">R</span> <b>رياضة المغرب ✅</b><div class="postImg" style="background:linear-gradient(90deg,#1877f2,#00c853)">⚽</div><p>أحسن هدف اليوم 🔥</p><div class="actions"><button>❤️ أعجبني</button><button>💬 تعليق</button><button>↗️ مشاركة</button></div></div>'+
+  '<div class="card"><span class="avatar" style="background:#ec4899">D</span> <b>ضحك بلا حدود ✅</b><div class="postImg" style="background:linear-gradient(90deg,#ec4899,#f59e0b)">😂</div><p>ضحك بلا حدود 😂</p><div class="actions"><button>❤️ أعجبني</button><button>💬 تعليق</button><button>↗️ مشاركة</button></div></div>'+
+  '<div class="card"><span class="avatar" style="background:#00c853">T</span> <b>شهيوات داري ✅</b><div class="postImg" style="background:linear-gradient(90deg,#00c853,#f59e0b)">🍲</div><p>طاجين مغربي أصيل 🇲🇦</p><div class="actions"><button>❤️ أعجبني</button><button>💬 تعليق</button><button>↗️ مشاركة</button></div></div>';
 }
-
-function logout(){ localStorage.removeItem('maakly_user'); location.reload(); }
-
-function showTab(id,el){
-  document.getElementById('home').classList.add('hidden');
-  document.getElementById('reelsPage').classList.add('hidden');
-  document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('.nav div').forEach(x=>x.classList.remove('active'));
-  el.classList.add('active');
-}
-
-function addPost(){
-  const t=document.getElementById('postText').value;
+function publishV2(){
+  const t=document.getElementById('postInput').value;
   if(!t) return;
-  const user=JSON.parse(localStorage.getItem('maakly_user'));
+  const u=JSON.parse(localStorage.getItem('maakly_user'));
   const div=document.createElement('div');
-  div.className='post';
-  div.innerHTML='<b>'+user.name+' ✅</b><p>'+t+'</p><button onclick="like(this)">❤️ أعجبني</button>';
-  document.getElementById('feed').prepend(div);
-  document.getElementById('postText').value='';
+  div.className='card';
+  div.innerHTML='<b>'+u.name+' ✅</b><p>'+t+'</p>';
+  document.getElementById('feedV2').prepend(div);
+  document.getElementById('postInput').value='';
 }
-
-function like(btn){ btn.innerText='💙 تم الإعجاب'; }
-
-function loadFeed(){
-  document.getElementById('feed').innerHTML=
-  '<div class="post"><b>رياضة المغرب ✅</b><p>مرحبا بيك في MAAKLY - ديما معاك ⚽</p><button onclick="like(this)">❤️ أعجبني</button></div>'+
-  '<div class="post"><b>شهيوات داري ✅</b><p>طاجين اليوم 🍲</p><button onclick="like(this)">❤️ أعجبني</button></div>'+
-  '<div class="post"><b>ضحك بلا حدود ✅</b><p>ضحك معانا 😂</p><button onclick="like(this)">❤️ أعجبني</button></div>';
-}
-
-showHome();
+function logoutV2(){ localStorage.removeItem('maakly_user'); location.reload(); }
+openHomeV2();
 </script>
 </body>
 </html>
