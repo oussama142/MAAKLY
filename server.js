@@ -1,36 +1,34 @@
-const express = require('express');
+const 【entity-express¦canonical_name=express】 = require('【entity-express¦canonical_name=express】');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const { Pool } = require('pg');
 const cors = require('cors');
-const path = require('path');
-const app = express();
+const app = 【entity-express¦canonical_name=express】();
 app.use(cors());
-app.use(express.json());
-app.use(express.static(__dirname));
-let posts = [
-  { id: 1, name: 'سلمى العلوي', text: 'نهار جديد وطاقة جديدة 🔥', likes: 125, time: '1 س' },
-  { id: 2, name: 'Bot Salma 12 🤖', text: '💪 النجاح كيبدا بخطوة صغيرة اليوم. ما تستسلمش!', likes: 89, time: '2 س' },
-  { id: 3, name: 'يوسف بنعمر', text: '📰 عاجل: المنتخب المغربي يستعد لمباراة قوية', likes: 342, time: '3 س' }
-];
-const botTexts = ['💪 تحفيز: ما تستسلمش، كمل!', '📰 عاجل: أخبار جديدة اليوم من المغرب', '🏆 تحدي اليوم: دير 20 دقيقة رياضة!', '🌟 أنت أقوى مما كتظن', '📰 جديد: تكنولوجيا جديدة كتغير العالم'];
-let botCount = 0;
-app.get('/', (req, res) => { res.sendFile(path.join(__dirname, 'index.html')); });
-app.get('/api/posts', (req, res) => { res.json(posts); });
-app.post('/api/posts', (req, res) => {
-  const p = { id: Date.now(), name: req.body.name || 'SHADOW ANGEL', text: req.body.text, likes: 0, time: 'الآن' };
-  posts.unshift(p);
-  res.json(p);
+app.use(【entity-express¦canonical_name=express】.json());
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const SECRET = 'maakly-2026';
+
+app.post('/api/register', async (req,res)=>{
+  const {name,email,password} = req.body;
+  if(!name || !email || !password) return res.json({ok:false, msg:'عمر كاع الخانات'});
+  const hash = await bcrypt.hash(password, 10);
+  try{
+    const r = await pool.query('INSERT INTO users(name,email,password_hash) VALUES($1,$2,$3) RETURNING id,name,email',[name,email,hash]);
+    res.json({ok:true, user:r.rows[0]});
+  }catch(e){ res.json({ok:false, msg:'هاد الإيميل مسجل من قبل'}); }
 });
-app.post('/api/like/:id', (req, res) => {
-  const p = posts.find(x => x.id == req.params.id);
-  if (p) p.likes++;
-  res.json(p || {});
+
+app.post('/api/login', async (req,res)=>{
+  const {email,password} = req.body;
+  const r = await pool.query('SELECT * FROM users WHERE email=$1',[email]);
+  if(r.rows.length===0) return res.json({ok:false, msg:'هاد الحساب مكاينش'});
+  const user = r.rows[0];
+  const ok = await bcrypt.compare(password, user.password_hash);
+  if(!ok) return res.json({ok:false, msg:'كلمة السر غالطة'});
+  const token = jwt.sign({id:user.id}, SECRET);
+  res.json({ok:true, token, user:{id:user.id, name:user.name, email:user.email}});
 });
-app.get('/api/bots/run', (req, res) => {
-  for (let i = 0; i < 5; i++) {
-    botCount++;
-    posts.unshift({ id: Date.now() + i, name: 'Bot ' + botCount + ' 🤖', text: botTexts[botCount % botTexts.length], likes: 0, time: 'الآن' });
-  }
-  res.json({ ok: true, total: botCount });
-});
-app.get('/api/health', (req, res) => { res.json({ ok: true, app: 'MAAKLY', posts: posts.length }); });
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log('MAAKLY running on ' + PORT));
+
+app.listen(process.env.PORT || 3000, ()=>console.log('MAAKLY running'));
