@@ -8,14 +8,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;max-width:100vw;overflow-x:hidden!important}
 body{font-family:system-ui;background:#fff;padding-bottom:60px}
-.top{width:100%;max-width:100vw;background:#fff;z-index:20;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;overflow:hidden;position:sticky;top:0}
-.logo{font-size:26px;font-weight:900;color:#1877f2;letter-spacing:-1px;white-space:nowrap;flex-shrink:0;max-width:45vw;overflow:hidden}
-.topI{display:flex;gap:6px;align-items:center;flex-shrink:0;flex-wrap:nowrap}
-.iconCircle{width:36px;height:36px;min-width:36px;background:#e4e6eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
+.top{width:100%;background:#fff;z-index:20;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;overflow:hidden;position:sticky;top:0}
+.logo{font-size:26px;font-weight:900;color:#1877f2;white-space:nowrap;flex-shrink:0}
+.topI{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.iconCircle{width:36px;height:36px;min-width:36px;background:#e4e6eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative;cursor:pointer}
 .badgeN{position:absolute;top:-5px;left:-5px;background:#e41e3f;color:#fff;font-size:10px;padding:2px 6px;border-radius:12px;font-weight:800}
 .searchBar{background:#f0f2f5;border-radius:20px;padding:10px 12px;display:flex;gap:8px;align-items:center;margin:8px 10px;width:calc(100% - 20px)}
 .searchBar input{border:0;background:transparent;outline:none;width:100%;font-size:15px;min-width:0}
-.card{padding:12px;border-bottom:1px solid #eee;width:100%;max-width:100vw;overflow:hidden}
+.card{padding:12px;border-bottom:1px solid #eee;width:100%;overflow:hidden}
 .av{width:40px;height:40px;min-width:40px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .av img{width:100%;height:100%;object-fit:cover}
 .row{display:flex;gap:10px;align-items:center;width:100%}
@@ -23,16 +23,16 @@ body{font-family:system-ui;background:#fff;padding-bottom:60px}
 .btnG{background:#e4e6eb;color:#111;border:0;padding:10px;border-radius:8px;font-weight:800;flex:1}
 .btn{width:100%;padding:12px;border:0;border-radius:8px;background:#1877f2;color:#fff;font-weight:900}
 .hidden{display:none!important}
-.storyRow{display:flex;gap:8px;overflow-x:auto;padding:8px 10px;width:100%;max-width:100vw}
+.storyRow{display:flex;gap:8px;overflow-x:auto;padding:8px 10px;width:100%}
 .story{width:105px;min-width:105px;height:175px;border-radius:10px;position:relative;overflow:hidden;flex-shrink:0;color:#fff}
 .story img{width:100%;height:100%;object-fit:cover}
 .story .lab{position:absolute;bottom:8px;right:8px;left:8px;font-weight:800;font-size:13px;text-shadow:0 1px 3px #000}
 .story .plus{position:absolute;bottom:40px;right:50%;transform:translateX(50%);background:#1877f2;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:3px solid #fff}
-.postImg{width:100%;max-width:100%;display:block;margin-top:8px}
+.postImg{width:100%;display:block;margin-top:8px}
 .reacts{display:flex;gap:4px;align-items:center;color:#65676b;font-size:14px;margin:8px 0;flex-wrap:wrap}
 .actions{display:flex;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:6px 0}
 .actions button{flex:1;background:none;border:0;color:#65676b;font-weight:700;font-size:14px}
-.notif{display:flex;gap:10px;padding:12px;border-bottom:1px solid #f0f0f0;width:100%}
+.notif{display:flex;gap:10px;padding:12px;border-bottom:1px solid #f0f0f0}
 .notif .av{width:56px;height:56px;min-width:56px;position:relative}
 .notif .mini{position:absolute;bottom:-2px;left:-2px;width:24px;height:24px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff}
 .notif .mini.heart{background:#f02849}
@@ -58,24 +58,24 @@ body{font-family:system-ui;background:#fff;padding-bottom:60px}
 .tabs2 div.on{background:#e7f0ff;color:#1877f2}
 .photoGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;width:100%}
 .photoGrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:100;height:56px;align-items:center;width:100%;max-width:100vw}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:100;height:56px;align-items:center;width:100%}
 .bottom div{flex:1;text-align:center;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;height:100%}
 .bottom div.on{color:#1877f2}
 .bottom div.on::after{content:'';position:absolute;top:0;left:25%;right:25%;height:3px;background:#1877f2;border-radius:0 0 4px 4px}
 .bottom .ico{font-size:25px;line-height:1}
 .bottom img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #1877f2}
 input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;background:#f0f2f5;outline:none;margin:6px 0;min-width:0}
-.floatBtns{position:fixed;top:62px;left:8px;z-index:40;display:flex;gap:6px}
-.floatBtns button{padding:7px 11px;border-radius:20px;border:0;background:#f0f2f5;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.15);font-size:13px}
 .soukCard{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden}
 .soukCard img{width:100%;height:160px;object-fit:cover;display:block}
+.searchItem{display:flex;gap:10px;padding:12px;border-bottom:1px solid #eee;align-items:center}
 </style>
 </head>
 <body>
 
+<!-- HOME -->
 <div id="pHome">
-<div class="top"><div class="logo">MAAKLY</div><div class="topI"><div class="iconCircle" onclick="go('menu',null)">☰</div><div class="iconCircle">🔍</div><div class="iconCircle">+</div><div class="iconCircle" onclick="go('msgs',null)">💬<b class="badgeN">9+</b></div></div></div>
-<div class="searchBar"><div class="av"><img src="https://picsum.photos/100/100?1"></div><input placeholder="بم تفكر؟" onclick="openPub()"><span style="font-size:22px">🖼️</span></div>
+<div class="top"><div class="logo">MAAKLY</div><div class="topI"><div class="iconCircle" onclick="go('menu',null)">☰</div><div class="iconCircle" onclick="openSearch()">🔍</div><div class="iconCircle" onclick="openPub()">+</div><div class="iconCircle" onclick="go('msgs',null)">💬<b class="badgeN">9+</b></div></div></div>
+<div class="searchBar" onclick="openSearch()"><div class="av"><img src="https://picsum.photos/100/100?1"></div><input placeholder="بم تفكر؟" readonly onclick="openSearch()"><span style="font-size:22px">🖼️</span></div>
 <div class="storyRow">
 <div class="story"><img src="https://picsum.photos/200/300?2"><div class="plus">+</div><div class="lab">إنشاء قصة</div></div>
 <div class="story"><img src="https://picsum.photos/200/300?3"><div class="lab">قصتك</div></div>
@@ -85,15 +85,29 @@ input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;
 <div id="feed"></div>
 </div>
 
+<!-- SEARCH - خدام دابا -->
+<div id="pSearch" class="hidden">
+<div class="top"><div class="iconCircle" onclick="go('home',document.querySelector('.bottom div'))">←</div><div class="searchBar" style="margin:0;flex:1"><span>🔍</span><input id="searchInput" placeholder="قلّب فـ MAAKLY..." oninput="doSearch(this.value)"></div></div>
+<div style="padding:12px"><b>الأخيرة</b></div>
+<div id="searchResults">
+<div class="searchItem" onclick="go('prof',null)"><div class="av"><img src="https://picsum.photos/100/100?1"></div><div><b>Ferda Kch</b><br><small style="color:#65676b">صديق • 3,8 ألف متابع</small></div></div>
+<div class="searchItem" onclick="go('souk',null)"><div class="av" style="background:#e7f0ff">🛒</div><div><b>سوق ماكلي</b><br><small style="color:#65676b">بيع و شري</small></div></div>
+<div class="searchItem" onclick="go('reels',null)"><div class="av" style="background:#ffe7e7">🎬</div><div><b>ريلز</b><br><small style="color:#65676b">فيديوهات قصيرة</small></div></div>
+<div class="searchItem"><div class="av"><img src="https://picsum.photos/100/100?30"></div><div><b>Driss Essabar</b><br><small style="color:#65676b">صديق مشترك</small></div></div>
+</div>
+</div>
+
+<!-- NOTIF -->
 <div id="pNotif" class="hidden">
-<div class="top"><div class="iconCircle">☰</div><b style="font-size:22px;white-space:nowrap">الإشعارات</b><div class="iconCircle">🔍</div></div>
+<div class="top"><div class="iconCircle" onclick="go('menu',null)">☰</div><b style="font-size:22px;white-space:nowrap">الإشعارات</b><div class="iconCircle" onclick="openSearch()">🔍</div></div>
 <p style="padding:6px 12px;font-weight:800">جديدة</p>
 <div class="notif"><div class="av"><img src="https://picsum.photos/100/100?6"><div class="mini">👤+</div></div><div style="flex:1;min-width:0"><b>Öks Abdo</b> أرسل إليك طلب صداقة.<br><small style="color:#65676b">8 س • 260 صديقًا</small><div style="display:flex;gap:8px;margin-top:8px"><button class="btnB" onclick="this.innerText='تم التأكيد ✓'">تأكيد</button><button class="btnG" onclick="this.closest('.notif').remove()">حذف</button></div></div><span>•••</span></div>
 <div class="notif"><div class="av"><img src="https://picsum.photos/100/100?7"><div class="mini heart">❤️</div></div><div style="flex:1;min-width:0"><b>Si Simo</b> و <b>عزيز اجميل</b> و 56 من الأشخاص الآخرين بدأوا متابعتك من مقطع ريلز.<br><small>7 س</small></div><span>•••</span></div>
 </div>
 
+<!-- REELS -->
 <div id="pReels" class="hidden">
-<div class="top" style="background:#000;color:#fff"><div class="iconCircle" style="background:#333;color:#fff">☰</div><b style="font-size:24px;color:#fff">ريلز</b><div style="display:flex;gap:6px"><div class="iconCircle" style="background:#333;color:#fff">🔍</div><div class="iconCircle" style="background:#333;color:#fff">•••</div></div></div>
+<div class="top" style="background:#000;color:#fff"><div class="iconCircle" style="background:#333;color:#fff" onclick="go('menu',null)">☰</div><b style="font-size:24px;color:#fff">ريلز</b><div style="display:flex;gap:6px"><div class="iconCircle" style="background:#333;color:#fff" onclick="openSearch()">🔍</div><div class="iconCircle" style="background:#333;color:#fff">•••</div></div></div>
 <div class="reelBox">
 <img class="main" src="https://picsum.photos/600/900?15">
 <div class="reelRight">
@@ -117,9 +131,10 @@ input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;
 </div>
 </div>
 
+<!-- SOUK -->
 <div id="pSouk" class="hidden">
-<div class="top"><div class="iconCircle">🔍</div><b style="font-size:22px;white-space:nowrap">سوق ماكلي 🛒</b><div class="iconCircle">☰</div></div>
-<div style="padding:12px"><div class="searchBar" style="margin:0"><span>🔍</span><input placeholder="قلّب فـ سوق ماكلي..."></div></div>
+<div class="top"><div class="iconCircle" onclick="openSearch()">🔍</div><b style="font-size:22px;white-space:nowrap">سوق ماكلي 🛒</b><div class="iconCircle" onclick="go('menu',null)">☰</div></div>
+<div style="padding:12px"><div class="searchBar" style="margin:0" onclick="openSearch()"><span>🔍</span><input placeholder="قلّب فـ سوق ماكلي..." readonly onclick="openSearch()"></div></div>
 <div style="display:flex;gap:8px;overflow-x:auto;padding:0 10px;white-space:nowrap"><div style="background:#1877f2;color:#fff;padding:8px 14px;border-radius:20px;flex-shrink:0">الكل</div><div style="background:#f0f2f5;padding:8px 14px;border-radius:20px;flex-shrink:0">ملابس</div><div style="background:#f0f2f5;padding:8px 14px;border-radius:20px;flex-shrink:0">تيليفونات</div><div style="background:#f0f2f5;padding:8px 14px;border-radius:20px;flex-shrink:0">رياضة</div></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px">
 <div class="soukCard"><img src="https://picsum.photos/400/300?80"><div style="padding:8px"><b>499 درهم</b><br><small>قفازات ملاكمة - قنيطرة</small><br><button class="btn" style="margin-top:6px;padding:8px">شري دابا</button></div></div>
@@ -129,16 +144,20 @@ input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;
 </div>
 </div>
 
+<!-- MSGS -->
 <div id="pMsgs" class="hidden">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px"><div style="display:flex;gap:6px"><div class="iconCircle">✏️</div><div class="iconCircle">⚙️</div></div><b style="font-size:26px">الدردشات ›</b></div>
-<div class="searchBar"><span>🔍</span><input placeholder="بحث"></div>
+<div class="searchBar" onclick="openSearch()"><span>🔍</span><input placeholder="بحث" readonly onclick="openSearch()"></div>
 <div class="msgTabs"><div class="on">البريد الوارد</div><div>غير مقروءة</div><div>سوق ماكلي</div><div>المجتمع</div></div>
 <div id="chatList"></div>
 </div>
 
+<!-- MENU - بحال فيسبوك -->
 <div id="pMenu" class="hidden">
-<div class="top"><div class="iconCircle">☰</div><b style="font-size:18px">مسعد مسيسي، السعسوى ▼</b></div>
+<div class="top"><div class="iconCircle" onclick="go('home',null)">←</div><b style="font-size:20px">القائمة</b><div class="iconCircle" onclick="openSearch()">🔍</div></div>
+<div style="padding:12px;display:flex;gap:10px;align-items:center"><div class="av" style="width:56px;height:56px"><img src="https://picsum.photos/100/100?1"></div><div><b style="font-size:18px">Ferda Kch</b><br><small style="color:#65676b">عرض ملفك الشخصي</small></div></div>
 <div class="menuItem" onclick="go('souk',null)"><b>سوق ماكلي 🛒</b><span style="font-size:24px">🏪</span></div>
+<div class="menuItem" onclick="go('reels',null)"><b>ريلز 🎬</b><span style="font-size:24px">🎬</span></div>
 <div class="menuItem"><b>MAAKLY للأطفال</b><span style="font-size:24px">💬</span></div>
 <div class="menuItem"><b>المساعدة والدعم</b><span>❓</span></div>
 <div class="menuItem"><b>الإعدادات والخصوصية</b><span>⚙️</span></div>
@@ -149,8 +168,9 @@ input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;
 <div class="menuItem" onclick="go('souk',null)"><b>سوق ماكلي</b><span>🛒</span></div>
 </div>
 
+<!-- PROFILE -->
 <div id="pProf" class="hidden">
-<div class="top"><span>•••</span><span>🔍</span><span>✏️</span><span>☰</span></div>
+<div class="top"><span>•••</span><div class="iconCircle" onclick="openSearch()">🔍</div><span>✏️</span><div class="iconCircle" onclick="go('menu',null)">☰</div></div>
 <div class="cover"><div class="profPic"><img src="https://picsum.photos/200/200?1"></div></div>
 <div class="profTop"><h1>Ferda Kch <span style="color:#1877f2">✓</span></h1><p style="color:#65676b">المتابعون 3,8 ألف • يتبع 226</p><p style="margin:8px 0">مدرب • Kenitra 📍 • Coach El Harit</p>
 <div style="display:flex;gap:8px"><button class="btn" style="flex:2">📊 لوحة المعلومات</button><button class="btn" style="background:#e4e6eb;color:#111;flex:1">+ إنشاء</button></div>
@@ -162,6 +182,7 @@ input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;
 
 <div id="pubSheet" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:flex-end"><div style="background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px"><h3>نشر منشور</h3><textarea id="pubTxt" placeholder="بم تفكر؟"></textarea><label style="display:block;background:#f0f2f5;padding:14px;border-radius:10px;text-align:center;font-weight:800">📁 هز صورة / فيديو من التيليفون<input id="fileInp" type="file" accept="image/*,video/*" style="display:none"></label><div id="preview"></div><button class="btn" onclick="doPublish()">نشر الآن 🚀</button><button class="btn" style="background:#e4e6eb;color:#111;margin-top:8px" onclick="closePub()">إلغاء</button></div></div>
 
+<!-- BOTTOM - بلا ألعاب -->
 <div class="bottom">
 <div class="on" onclick="go('home',this)"><span class="ico">🏠</span></div>
 <div onclick="go('reels',this)"><span class="ico">🎬</span><b class="badgeN" style="top:6px;left:55%">9+</b></div>
@@ -169,8 +190,6 @@ input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;
 <div onclick="go('notif',this)"><span class="ico">🔔</span><b class="badgeN" style="top:6px;left:55%">9+</b></div>
 <div onclick="go('prof',this)"><img src="https://picsum.photos/100/100?1"></div>
 </div>
-
-<div class="floatBtns"><button onclick="go('msgs',null)">💬 دردشات</button><button onclick="go('menu',null)">☰ القائمة</button></div>
 
 <script>
 function el(id){return document.getElementById(id);}
@@ -192,7 +211,21 @@ el('feed').innerHTML=h;
 var ch='';for(var c=0;c<chats.length;c++){ch+='<div class="chatRow"><div class="av" style="width:56px;height:56px;min-width:56px"><img src="'+chats[c].img+'"></div><div style="flex:1;min-width:0"><b>'+chats[c].name+'</b><br><small style="color:#65676b">'+chats[c].last+'</small></div><span style="color:#65676b;flex-shrink:0">'+chats[c].time+'</span></div>';}
 el('chatList').innerHTML=ch;
 }
-function go(t,elm){var map={home:'pHome',notif:'pNotif',reels:'pReels',souk:'pSouk',msgs:'pMsgs',menu:'pMenu',prof:'pProf'};for(var k in map){el(map[k]).classList.add('hidden');}el(map[t]).classList.remove('hidden');window.scrollTo(0,0);if(elm){document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('on');});elm.classList.add('on');}}
+function go(t,elm){
+var map={home:'pHome',notif:'pNotif',reels:'pReels',souk:'pSouk',msgs:'pMsgs',menu:'pMenu',prof:'pProf',search:'pSearch'};
+for(var k in map){el(map[k]).classList.add('hidden');}
+el(map[t]).classList.remove('hidden');window.scrollTo(0,0);
+if(elm){document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('on');});elm.classList.add('on');}
+}
+function openSearch(){go('search',null);setTimeout(function(){var inp=el('searchInput');if(inp) inp.focus();},100);}
+function doSearch(q){
+var box=el('searchResults');if(!q){box.innerHTML='<div class="searchItem"><div class="av"><img src="https://picsum.photos/100/100?1"></div><div><b>Ferda Kch</b><br><small>صديق</small></div></div><div class="searchItem" onclick="go(\'souk\',null)"><div class="av">🛒</div><div><b>سوق ماكلي</b><br><small>بيع و شري</small></div></div>';return;}
+var all=[{n:'Ferda Kch',d:'صديق • 3,8 ألف متابع',img:'https://picsum.photos/100/100?1',go:'prof'},{n:'Driss Essabar',d:'صديق مشترك',img:'https://picsum.photos/100/100?30',go:'prof'},{n:'سوق ماكلي',d:'بيع و شري',img:'',go:'souk'},{n:'ريلز',d:'فيديوهات قصيرة',img:'',go:'reels'},{n:'K-1 & MUAY THAI',d:'صفحة رياضة',img:'https://picsum.photos/100/100?5',go:'home'}];
+var f=all.filter(function(a){return a.n.includes(q)||q.includes('ماكلي')||q.includes('سوق');});
+if(f.length==0) f=all;
+var h='';for(var i=0;i<f.length;i++){h+='<div class="searchItem" onclick="go(\''+f[i].go+'\',null)"><div class="av">'+(f[i].img?'<img src="'+f[i].img+'">':f[i].n=='سوق ماكلي'?'🛒':'🎬')+'</div><div><b>'+f[i].n+'</b><br><small style="color:#65676b">'+f[i].d+'</small></div></div>';}
+box.innerHTML=h;
+}
 function openPub(){el('pubSheet').classList.remove('hidden');}
 function closePub(){el('pubSheet').classList.add('hidden');}
 el('fileInp').addEventListener('change',function(){var f=this.files[0];if(!f)return;fileURL=URL.createObjectURL(f);el('preview').innerHTML='<img src="'+fileURL+'" style="width:100%;margin-top:8px"><p style="color:green">✅ واجد</p>';});
