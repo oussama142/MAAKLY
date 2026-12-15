@@ -5,817 +5,254 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAAKLY - ديما معاك</title>
 <style>
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
-}
-body{
-font-family:system-ui;
-background:#f0f2f5;
-padding-bottom:90px;
-}
-.top{
-background:#fff;
-padding:10px 12px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-position:sticky;
-top:0;
-z-index:10;
-box-shadow:0 2px 10px rgba(0,0,0,.08);
-}
-.top b{
-font-size:28px;
-color:#1877f2;
-text-shadow:0 2px 0 #cfe2ff;
-}
-.ic3d{
-width:44px;
-height:44px;
-border-radius:14px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:22px;
-cursor:pointer;
-background:linear-gradient(145deg,#ffffff,#e6e9ef);
-box-shadow:0 4px 0 #c9ced6,0 6px 12px rgba(0,0,0,.15);
-transition:.15s;
-}
-.ic3d:active{
-transform:translateY(3px);
-box-shadow:0 1px 0 #c9ced6;
-}
-.ic3d.blue{
-background:linear-gradient(145deg,#4a9cff,#1877f2);
-color:#fff;
-box-shadow:0 4px 0 #0f5dc2;
-}
-.ic3d.red{
-background:linear-gradient(145deg,#ff7a5c,#f02849);
-color:#fff;
-box-shadow:0 4px 0 #b81a33;
-}
-.ic3d.green{
-background:linear-gradient(145deg,#4ade80,#16a34a);
-color:#fff;
-box-shadow:0 4px 0 #0f7a36;
-}
-.card{
-background:#fff;
-margin:10px;
-border-radius:12px;
-padding:12px;
-box-shadow:0 2px 8px rgba(0,0,0,.06);
-}
-input,textarea,select{
-width:100%;
-padding:13px;
-margin:7px 0;
-border:1px solid #ddd;
-border-radius:10px;
-font-size:15px;
-background:#f0f2f5;
-outline:none;
-}
-textarea{
-min-height:70px;
-resize:none;
-}
-.btn{
-width:100%;
-padding:12px;
-border:0;
-border-radius:10px;
-font-weight:900;
-color:#fff;
-background:linear-gradient(145deg,#4a9cff,#1877f2);
-box-shadow:0 4px 0 #0f5dc2;
-cursor:pointer;
-}
-.btn:active{
-transform:translateY(3px);
-box-shadow:0 1px 0 #0f5dc2;
-}
-.btnG{
-background:linear-gradient(145deg,#5fd35f,#42b72a);
-box-shadow:0 4px 0 #2a8a1a;
-}
-.btnGray{
-background:linear-gradient(145deg,#fff,#e4e6eb);
-color:#111;
-box-shadow:0 4px 0 #c9ced6;
-}
-.av{
-width:44px;
-height:44px;
-border-radius:50%;
-background:linear-gradient(145deg,#4a9cff,#1877f2);
-color:#fff;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:900;
-flex-shrink:0;
-border:2px solid #fff;
-box-shadow:0 3px 8px rgba(24,119,242,.4);
-}
-.row{
-display:flex;
-gap:10px;
-align-items:center;
-}
-.tabs{
-display:flex;
-background:#fff;
-margin:10px;
-border-radius:14px;
-padding:6px;
-gap:6px;
-box-shadow:0 2px 8px rgba(0,0,0,.06);
-}
-.tab3d{
-flex:1;
-text-align:center;
-padding:10px 4px;
-border-radius:12px;
-font-weight:800;
-color:#65676b;
-cursor:pointer;
-background:linear-gradient(145deg,#fff,#eef1f4);
-box-shadow:0 3px 0 #d0d5dc;
-font-size:13px;
-}
-.tab3d.on{
-background:linear-gradient(145deg,#4a9cff,#1877f2);
-color:#fff;
-box-shadow:0 3px 0 #0f5dc2;
-}
-.tab3d span{
-display:block;
-font-size:22px;
-}
-.hidden{
-display:none!important;
-}
-.story{
-width:110px;
-height:170px;
-border-radius:12px;
-color:#fff;
-padding:10px;
-flex-shrink:0;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-font-weight:800;
-box-shadow:0 5px 12px rgba(0,0,0,.2);
-}
-.reel{
-background:#222;
-color:#fff;
-border-radius:12px;
-height:420px;
-padding:14px;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-position:relative;
-overflow:hidden;
-background-size:cover!important;
-background-position:center!important;
-}
-.reel .acts{
-position:absolute;
-left:10px;
-bottom:60px;
-text-align:center;
-display:flex;
-flex-direction:column;
-gap:8px;
-}
-.reel .acts b{
-background:#fff;
-color:#111;
-width:48px;
-height:48px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:22px;
-}
-.nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:#fff;
-display:flex;
-border-top:1px solid #eee;
-padding:8px 6px 10px;
-z-index:20;
-box-shadow:0 -3px 15px rgba(0,0,0,.08);
-}
-.nav div{
-flex:1;
-text-align:center;
-color:#65676b;
-font-size:11px;
-font-weight:800;
-cursor:pointer;
-padding:6px 2px;
-border-radius:12px;
-}
-.nav div.on{
-color:#1877f2;
-background:#e7f0ff;
-}
-.nav span{
-display:block;
-font-size:24px;
-}
-.sheet{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.5);
-z-index:99;
-display:flex;
-align-items:flex-end;
-}
-.sheet>div{
-background:#fff;
-width:100%;
-border-radius:20px 20px 0 0;
-padding:16px;
-max-height:92vh;
-overflow:auto;
-}
-.chatB{
-padding:10px 14px;
-border-radius:18px;
-max-width:80%;
-margin:6px 0;
-}
-.me{
-background:#0084ff;
-color:#fff;
-margin-left:auto;
-}
-.other{
-background:#e4e6eb;
-}
-img,video{
-width:100%;
-border-radius:10px;
-margin-top:8px;
-}
-.pageCover{
-height:110px;
-border-radius:12px;
-padding:10px;
-color:#fff;
-font-weight:900;
-display:flex;
-align-items:flex-end;
-}
-.pageLogo{
-width:72px;
-height:72px;
-border-radius:18px;
-background:#fff;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:36px;
-margin-top:-36px;
-border:4px solid #fff;
-box-shadow:0 6px 14px rgba(0,0,0,.25);
-position:relative;
-z-index:2;
-}
-.badge{
-background:#1877f2;
-color:#fff;
-border-radius:50%;
-width:20px;
-height:20px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-font-size:12px;
-}
-.statBox{
-flex:1;
-background:#f0f2f5;
-border-radius:10px;
-padding:10px;
-text-align:center;
-}
-.statBox b{
-font-size:16px;
-display:block;
-}
-.chip{
-padding:8px 12px;
-border-radius:20px;
-background:#eef1f4;
-font-size:13px;
-font-weight:700;
-cursor:pointer;
-white-space:nowrap;
-}
-.chip.on{
-background:#1877f2;
-color:#fff;
-}
-.shopItem{
-flex:1;
-background:#f8f9fa;
-border-radius:10px;
-padding:8px;
-text-align:center;
-}
-.shopItem b{
-color:#1877f2;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui;background:#fff;padding-bottom:70px}
+.top{position:sticky;top:0;background:#fff;z-index:20;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;font-weight:900;color:#1877f2;letter-spacing:-1px}
+.topI{display:flex;gap:12px;font-size:22px;align-items:center}
+.badgeN{position:absolute;top:-6px;left:-8px;background:#e41e3f;color:#fff;font-size:10px;padding:2px 5px;border-radius:10px}
+.searchBar{background:#f0f2f5;border-radius:20px;padding:10px 14px;display:flex;gap:8px;align-items:center;margin:0 12px}
+.searchBar input{border:0;background:transparent;outline:none;width:100%;font-size:15px}
+.card{padding:12px;border-bottom:1px solid #eee}
+.av{width:40px;height:40px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;gap:10px;align-items:center}
+.btnB{background:#1877f2;color:#fff;border:0;padding:10px;border-radius:8px;font-weight:800;flex:1;cursor:pointer}
+.btnG{background:#e4e6eb;color:#111;border:0;padding:10px;border-radius:8px;font-weight:800;flex:1;cursor:pointer}
+.btn{width:100%;padding:12px;border:0;border-radius:8px;background:#1877f2;color:#fff;font-weight:900}
+.hidden{display:none!important}
+.storyRow{display:flex;gap:8px;overflow:auto;padding:8px 12px}
+.story{width:110px;height:180px;border-radius:10px;position:relative;overflow:hidden;flex-shrink:0;color:#fff}
+.story img{width:100%;height:100%;object-fit:cover}
+.story .lab{position:absolute;bottom:8px;right:8px;left:8px;font-weight:800;font-size:13px;text-shadow:0 1px 3px #000}
+.story .plus{position:absolute;bottom:40px;right:50%;transform:translateX(50%);background:#1877f2;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid #fff}
+.postImg{width:100%;margin-top:8px}
+.reacts{display:flex;gap:4px;align-items:center;color:#65676b;font-size:14px;margin:8px 0}
+.actions{display:flex;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:6px 0}
+.actions button{flex:1;background:none;border:0;color:#65676b;font-weight:700;font-size:14px;cursor:pointer}
+.notif{display:flex;gap:10px;padding:12px;border-bottom:1px solid #f0f0f0}
+.notif .av{width:56px;height:56px;position:relative}
+.notif .mini{position:absolute;bottom:-2px;left:-2px;width:24px;height:24px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff}
+.notif .mini.heart{background:#f02849}
+.reelFull{background:#000;color:#fff;min-height:82vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.reelFull img{width:100%;height:55vh;object-fit:cover}
+.reelSide{position:absolute;left:10px;bottom:110px;display:flex;flex-direction:column;gap:14px;text-align:center;font-size:13px}
+.reelSide b{font-size:28px;display:block}
+.reelBottom{padding:12px}
+.followBtn{border:1px solid #fff;background:transparent;color:#fff;padding:5px 12px;border-radius:6px;font-weight:800}
+.msgTop{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+.msgTabs{display:flex;gap:8px;padding:0 12px;overflow:auto}
+.msgTabs div{padding:8px 14px;border-radius:20px;background:#f0f2f5;white-space:nowrap;font-weight:700}
+.msgTabs div.on{background:#e7f0ff;color:#1877f2}
+.chatRow{display:flex;gap:10px;padding:12px;align-items:center}
+.chatRow .dot{width:10px;height:10px;background:#1877f2;border-radius:50%}
+.menuItem{display:flex;justify-content:space-between;align-items:center;padding:14px 12px;border-bottom:1px solid #eee}
+.menuItem b{font-size:17px}
+.menuItem span{font-size:24px}
+.cover{height:190px;background:url('https://picsum.photos/800/300?99') center/cover;position:relative}
+.profPic{width:150px;height:150px;border-radius:50%;border:4px solid #fff;position:absolute;bottom:-40px;right:50%;transform:translateX(50%);overflow:hidden;box-shadow:0 0 0 3px #1877f2}
+.profPic img{width:100%;height:100%;object-fit:cover}
+.profTop{padding:50px 12px 10px;text-align:center}
+.tabs2{display:flex;gap:6px;overflow:auto;padding:8px 12px}
+.tabs2 div{padding:8px 14px;border-radius:20px;background:#f0f2f5;font-weight:700;white-space:nowrap;cursor:pointer}
+.tabs2 div.on{background:#e7f0ff;color:#1877f2}
+.friendGrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;padding:0 12px}
+.friendGrid div{text-align:center}
+.friendGrid img{width:100%;aspect-ratio:1;border-radius:8px;object-fit:cover}
+.photoGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+.photoGrid img{width:100%;aspect-ratio:1;object-fit:cover}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;padding:8px 4px 10px;z-index:30}
+.bottom div{flex:1;text-align:center;font-size:26px;color:#65676b;cursor:pointer;position:relative}
+.bottom div.on{color:#1877f2}
+.bottom img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #1877f2}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;background:#f0f2f5;outline:none;margin:6px 0}
+.soukCard{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden}
+.soukCard img{width:100%;height:170px;object-fit:cover}
 </style>
 </head>
 <body>
-<div id="login">
-<div style="text-align:center;padding:30px 10px">
-<h1 style="color:#1877f2;font-size:52px">MAAKLY</h1>
-<p>ديما معاك ❤️</p>
-</div>
-<div class="card">
-<input id="lE" placeholder="البريد أو رقم الهاتف">
-<input id="lP" type="password" placeholder="كلمة السر">
-<button class="btn" onclick="doLogin()">تسجيل الدخول</button>
-<p id="lM" style="color:red;text-align:center"></p>
-<p style="text-align:center;color:#1877f2;margin:10px">نسيت كلمة السر؟</p>
-<hr>
-<button class="btn btnG" onclick="toggleReg()">إنشاء حساب جديد</button>
-</div>
-<div id="reg" class="card hidden">
-<input id="rN" placeholder="الاسم الكامل">
-<input id="rE" placeholder="البريد أو الهاتف">
-<input id="rP" type="password" placeholder="كلمة السر">
-<input id="rC" placeholder="المدينة">
-<button class="btn btnG" onclick="doRegister()">إنشاء الحساب</button>
-<p id="rM" style="color:red;text-align:center"></p>
-</div>
-</div>
-<div id="app" class="hidden">
-<div class="top">
-<b>MAAKLY</b>
-<div style="display:flex;gap:8px">
-<div class="ic3d">🔍</div>
-<div class="ic3d blue" onclick="showTab('msgs')">💬</div>
-<div class="ic3d red">🔔</div>
-</div>
-</div>
-<div class="tabs">
-<div id="tHome" class="tab3d on" onclick="showTab('home')"><span>🏠</span>الرئيسية</div>
-<div id="tReels" class="tab3d" onclick="showTab('reels')"><span>🎬</span>ريلز</div>
-<div id="tPages" class="tab3d" onclick="showTab('pages')"><span>📄</span>صفحات</div>
-<div id="tMsgs" class="tab3d" onclick="showTab('msgs')"><span>💬</span>رسائل</div>
-<div id="tProf" class="tab3d" onclick="showTab('prof')"><span>👤</span>بروفايل</div>
-</div>
-<div id="sHome">
-<div class="card">
-<div class="row">
-<div class="av" id="myAv">O</div>
-<input placeholder="بماذا تفكر؟" onclick="openPub('post')">
-</div>
-<hr>
-<div style="display:flex;gap:6px;margin-top:8px">
-<button class="btn btnGray" onclick="openPub('post')">📝 نشر</button>
-<button class="btn btnGray" onclick="openPub('photo')">🖼️ صورة</button>
-<button class="btn btnGray" onclick="openPub('video')">🎬 فيديو</button>
-<button class="btn" onclick="openPub('reel')">🎞️ ريلز</button>
-</div>
-</div>
-<div class="card">
-<b>ستوري</b>
-<div style="display:flex;gap:8px;overflow:auto;margin-top:8px">
-<div class="story" style="background:linear-gradient(180deg,#4a9cff,#1877f2)"><span>➕ ستوري</span><span>ستوري ديالك</span></div>
-<div class="story" style="background:linear-gradient(180deg,#ff7a5c,#f02849)"><span>⚽</span><span>المغرب ربح</span></div>
-<div class="story" style="background:linear-gradient(180deg,#00c6ff,#0072ff)"><span>😂</span><span>ضحك</span></div>
-<div class="story" style="background:linear-gradient(180deg,#11998e,#38ef7d)"><span>🍳</span><span>شهيوات</span></div>
-<div class="story" style="background:linear-gradient(180deg,#7b2ff7,#ff2e63)"><span>🎬</span><span>أفلام</span></div>
-</div>
+
+<!-- ===== HOME ===== -->
+<div id="pHome">
+<div class="top"><div class="logo"> facebook</div><div class="topI"><span>☰</span><span>🔍</span><span>➕</span><span style="position:relative">💬<b class="badgeN">+9</b></span></div></div>
+<div class="searchBar"><div class="av"><img src="https://picsum.photos/100/100?1"></div><input placeholder="بم تفكر؟" onclick="openPub()"><span>🖼️</span></div>
+<div class="storyRow">
+<div class="story"><img src="https://picsum.photos/200/300?2"><div class="plus">+</div><div class="lab">إنشاء قصة</div></div>
+<div class="story"><img src="https://picsum.photos/200/300?3"><div class="lab">قصتك</div></div>
+<div class="story"><img src="https://picsum.photos/200/300?4"><div class="lab">Driss Essabar</div></div>
+<div class="story"><img src="https://picsum.photos/200/300?5"><div class="lab">K-1 & MUAY THAI</div></div>
 </div>
 <div id="feed"></div>
 </div>
-<div id="sReels" class="hidden">
-<div style="padding:0 10px">
-<button class="btn" onclick="openPub('reel')">+ نشر ريلز من التيليفون 📱</button>
+
+<!-- ===== NOTIFICATIONS ===== -->
+<div id="pNotif" class="hidden">
+<div class="top"><span style="font-size:26px">☰</span><b style="font-size:26px">الإشعارات</b><span style="font-size:26px">🔍</span></div>
+<p style="padding:6px 12px;font-weight:800">جديدة</p>
+<div class="notif"><div class="av"><img src="https://picsum.photos/100/100?6"><div class="mini">👤+</div></div><div style="flex:1"><b>Öks Abdo</b> أرسل إليك طلب صداقة.<br><small style="color:#65676b">8 س • 260 صديقًا</small><div style="display:flex;gap:8px;margin-top:8px"><button class="btnB" onclick="this.innerText='تم التأكيد ✓'">تأكيد</button><button class="btnG" onclick="this.closest('.notif').remove()">حذف</button></div></div><span>•••</span></div>
+<div class="notif"><div class="av"><img src="https://picsum.photos/100/100?7"><div class="mini heart">❤️</div></div><div style="flex:1"><b>Si Simo</b> و <b>عزيز اجميل</b> و 56 من الأشخاص الآخرين بدأوا متابعتك من مقطع ريلز الذي قدمته.<br><small>7 س</small></div><span>•••</span></div>
+<div class="notif"><div class="av"><img src="https://picsum.photos/100/100?8"><div class="mini heart">❤️</div></div><div style="flex:1"><b>Mu hammed Ben Chiha</b> تفاعل و 10 من الأشخاص الآخرين مع مقطع ريلز: "#المغرب #casablanca #morocco #rabat"<br><small>10 س</small></div><span>•••</span></div>
+<div class="notif"><div class="av"><img src="https://picsum.photos/100/100?9"><div class="mini" style="background:#1877f2">👍</div></div><div style="flex:1"><b>Zouhir Khey yi</b> تفاعل و 389 من الأشخاص الآخرين مع مقطع ريلز: "#المغرب #casablanca"<br><small>5 س</small></div><span>•••</span></div>
 </div>
-<div id="reelsBox"></div>
+
+<!-- ===== REELS ===== -->
+<div id="pReels" class="hidden">
+<div class="top" style="background:#000;color:#fff"><span>☰</span><b style="font-size:26px;color:#fff">ريلز</b><div><span style="margin-left:14px">🔍</span><span>•••</span></div></div>
+<div class="reelFull">
+<img src="https://picsum.photos/600/700?15">
+<div class="reelSide"><div><b>👍</b>17.6K</div><div><b>💬</b>48</div><div><b>↗️</b>1.09K</div><div><b>🔖</b>5.1K</div></div>
+<div class="reelBottom">
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="row"><div class="av"><img src="https://picsum.photos/100/100?16"></div><b>Cici 🌍</b></div><button class="followBtn" onclick="this.innerText='تمت المتابعة ✓'">متابعة</button></div>
+<p style="margin:8px 0">🔔 1 من 54 • New for you</p>
+<p>🌟 The strongest mother-and-son duo beats up an all... المزيد</p>
+<p style="color:#bbb">🎵 ملء الشاشة</p>
 </div>
-<div id="sPages" class="hidden">
-<div class="card">
-<h3>📄 صفحات مقترحة</h3>
-<input id="searchPage" placeholder="🔍 قلب على صفحة..." oninput="renderPages()">
 </div>
-<div id="pagesList"></div>
-<div id="pageDetail" class="hidden"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:#000">
+<div style="position:relative"><img src="https://picsum.photos/300/400?17" style="width:100%;height:180px;object-fit:cover"><span style="position:absolute;bottom:6px;right:6px;color:#fff">👁️ 825</span></div>
+<div style="position:relative"><img src="https://picsum.photos/300/400?18" style="width:100%;height:180px;object-fit:cover"><span style="position:absolute;bottom:6px;right:6px;color:#fff">👁️ 24</span></div>
+<div style="position:relative;background:linear-gradient(180deg,#f02849,#ff7a5c);height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:36px">🎬+</span><b>إنشاء مقطع ريلز</b></div>
+<div style="position:relative"><img src="https://picsum.photos/300/400?19" style="width:100%;height:180px;object-fit:cover"><span style="position:absolute;bottom:6px;right:6px;color:#fff">👁️ 4.8K</span></div>
+<div style="position:relative"><img src="https://picsum.photos/300/400?20" style="width:100%;height:180px;object-fit:cover"><span style="position:absolute;bottom:6px;right:6px;color:#fff">👁️ 782</span></div>
+<div style="position:relative"><img src="https://picsum.photos/300/400?21" style="width:100%;height:180px;object-fit:cover"><span style="position:absolute;bottom:6px;right:6px;color:#fff">👁️ 1.1K</span></div>
 </div>
-<div id="sMsgs" class="hidden">
-<div class="card">
-<h3>Chats 💬</h3>
-<input placeholder="بحث في Messenger">
 </div>
+
+<!-- ===== SOUK MAAKLY - بدل Marketplace ===== -->
+<div id="pSouk" class="hidden">
+<div class="top"><span>🔍</span><b style="font-size:24px">سوق ماكلي 🛒</b><span>☰</span></div>
+<div style="padding:12px"><div class="searchBar" style="margin:0"><span>🔍</span><input placeholder="قلّب فـ سوق ماكلي..."></div></div>
+<div style="display:flex;gap:8px;overflow:auto;padding:0 12px"><div style="background:#1877f2;color:#fff;padding:8px 14px;border-radius:20px">الكل</div><div style="background:#f0f2f5;padding:8px 14px;border-radius:20px">ملابس</div><div style="background:#f0f2f5;padding:8px 14px;border-radius:20px">تيليفونات</div><div style="background:#f0f2f5;padding:8px 14px;border-radius:20px">رياضة</div><div style="background:#f0f2f5;padding:8px 14px;border-radius:20px">دار</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px">
+<div class="soukCard"><img src="https://picsum.photos/400/300?80"><div style="padding:8px"><b>499 درهم</b><br><small>قفازات ملاكمة أصلية - قنيطرة</small><br><button class="btn" style="margin-top:6px;padding:8px" onclick="alert('صافي، تواصل مع البائع فـ الشات')">شري دابا</button></div></div>
+<div class="soukCard"><img src="https://picsum.photos/400/300?81"><div style="padding:8px"><b>1,200 درهم</b><br><small>تيشورت رياضة - جديد</small><br><button class="btn" style="margin-top:6px;padding:8px" onclick="alert('صافي، تواصل مع البائع فـ الشات')">شري دابا</button></div></div>
+<div class="soukCard"><img src="https://picsum.photos/400/300?82"><div style="padding:8px"><b>850 درهم</b><br><small>حذاء رياضة - مقاس 42</small><br><button class="btn" style="margin-top:6px;padding:8px" onclick="alert('صافي، تواصل مع البائع فـ الشات')">شري دابا</button></div></div>
+<div class="soukCard"><img src="https://picsum.photos/400/300?83"><div style="padding:8px"><b>300 درهم</b><br><small>كاسكيطة MAAKLY - أصلية</small><br><button class="btn" style="margin-top:6px;padding:8px" onclick="alert('صافي، تواصل مع البائع فـ الشات')">شري دابا</button></div></div>
+</div>
+<button class="btn" style="margin:0 12px;width:calc(100% - 24px);background:#e4e6eb;color:#111" onclick="openPub()">+ بيع شي حاجة فـ سوق ماكلي</button>
+</div>
+
+<!-- ===== MESSENGER ===== -->
+<div id="pMsgs" class="hidden">
+<div class="msgTop"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:24px">✏️</span><span style="font-size:24px">⚙️</span></div><b style="font-size:28px">الدردشات ›</b></div>
+<div class="searchBar"><span>🔍</span><input placeholder="بحث"></div>
+<div style="background:#eef2ff;margin:10px;border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center"><span style="font-size:30px">💬</span><div style="flex:1"><b>احصل على تطبيق MAAKLY شات</b><br><small>للاستمتاع بطرق أكثر متعة للتواصل مع الآخرين</small></div><span>✕</span></div>
+<div style="text-align:center;margin:10px 0"><button class="btn" style="padding:10px">الحصول على MAAKLY شات</button></div>
+<div style="display:flex;gap:10px;overflow:auto;padding:0 12px;text-align:center">
+<div><div class="av" style="width:60px;height:60px;margin:auto"><img src="https://picsum.photos/100/100?1"></div><small>ملاحظتك</small></div>
+<div><div class="av" style="width:60px;height:60px;margin:auto"><img src="https://picsum.photos/100/100?22"></div><small>Mi Princes</small></div>
+<div><div class="av" style="width:60px;height:60px;margin:auto"><img src="https://picsum.photos/100/100?23"></div><small>Mohamed El Kassimi</small></div>
+<div><div class="av" style="width:60px;height:60px;margin:auto"><img src="https://picsum.photos/100/100?24"></div><small>Abdo Rahim Srdi</small></div>
+</div>
+<div class="msgTabs"><div class="on">البريد الوارد</div><div>غير مقروءة</div><div>سوق ماكلي</div><div>المجتمع</div></div>
 <div id="chatList"></div>
-<div id="chatOpen" class="card hidden">
-<div class="row">
-<div class="av" id="chatAv">S</div>
-<div><b id="chatName">Salma</b><br><small style="color:green">نشط الآن 🟢</small></div>
-<button class="btn btnGray" style="width:auto" onclick="document.getElementById('chatOpen').classList.add('hidden')">رجوع</button>
 </div>
-<div id="chatMsgs" style="margin:10px 0"></div>
-<div class="row"><input id="msgInp" placeholder="Aa"><button class="btn" style="width:60px" onclick="sendMsg()">➤</button></div>
+
+<!-- ===== MENU - بلا Meta بلا اشتراكات ===== -->
+<div id="pMenu" class="hidden">
+<div class="top"><span style="font-size:26px">☰</span><b style="font-size:20px">مسعد مسيسي، السعسوى ▼</b></div>
+<div class="menuItem" onclick="go('souk',null)"><b>سوق ماكلي 🛒</b><span>🏪</span></div>
+<div class="menuItem"><b>MAAKLY للأطفال</b><span>💬</span></div>
+<div style="padding:12px"><div style="background:#f0f2f5;padding:12px;border-radius:10px;text-align:center;color:#65676b">عرض أقل</div></div>
+<div class="menuItem"><b>المساعدة والدعم</b><span>❓</span></div>
+<div class="menuItem"><b>الإعدادات والخصوصية</b><span>⚙️</span></div>
+<div style="padding:12px"><b>أيضًا من MAAKLY</b></div>
+<div class="menuItem"><b>MAAKLY ريلز</b><span>🎬</span></div>
+<div class="menuItem"><b>MAAKLY شات</b><span>💬</span></div>
+<div class="menuItem"><b>دردشة مع أدوات الذكاء الاصطناعي</b><span>✨</span></div>
+<div class="menuItem"><b>مدير الإعلانات</b><span>📊</span></div>
+<div class="menuItem" onclick="go('souk',null)"><b>سوق ماكلي</b><span>🛒</span></div>
+</div>
+
+<!-- ===== PROFILE ===== -->
+<div id="pProf" class="hidden">
+<div class="top"><span>•••</span><span>🔍</span><span>✏️</span><span>☰</span></div>
+<div class="cover"><div class="profPic"><img src="https://picsum.photos/200/200?1"></div><span style="position:absolute;left:12px;top:120px;background:#fff;padding:8px;border-radius:50%">📷</span></div>
+<div class="profTop"><h1>Ferda Kch <span style="color:#1877f2">✓</span></h1><p style="color:#65676b">المتابعون 3,8 ألف • يتبع 226</p><p style="margin:8px 0">مدرب • Kenitra 📍 • Coach El Harit - كوتش الحارث 💼</p>
+<div style="display:flex;gap:8px"><button class="btn" style="flex:2">📊 لوحة المعلومات</button><button class="btn" style="background:#e4e6eb;color:#111;flex:1">+ إنشاء</button></div>
+</div>
+<div class="tabs2"><div class="on">الكل</div><div>ريلز</div><div>الصور</div><div>المناسبات</div></div>
+<div style="padding:12px"><b>التفاصيل الشخصية</b><p style="margin:8px 0">📍 القنيطرة</p><p>🏠 الرباط</p><p>🎂 1 أكتوبر 2001</p></div>
+<div style="padding:12px"><b>العمل</b><p>Coach El Harit - كوتش الحارث</p><small style="color:#65676b">2023/10/23 - الآن • شهر واحد</small></div>
+<div style="padding:0 12px;display:flex;justify-content:space-between"><b>الأصدقاء</b><span style="color:#1877f2">عرض الكل</span></div>
+<div class="friendGrid">
+<div><img src="https://picsum.photos/100/100?30"><b>Zara Gaming</b><br><small>1 س</small></div>
+<div><img src="https://picsum.photos/100/100?31"><b>Atika Khalid</b><br><small>2 صديقان مشتركان</small></div>
+<div><img src="https://picsum.photos/100/100?32"><b>Allana Rodrig...</b><br><small>صديق واحد مشترك</small></div>
+<div><img src="https://picsum.photos/100/100?33"><b>Mi Princes</b><br><small>5 د</small></div>
+</div>
+<div style="padding:12px;display:flex;justify-content:space-between"><b>كل المنشورات</b><span style="color:#1877f2">الفلاتر</span></div>
+<div style="padding:0 12px;display:flex;gap:10px;align-items:center"><div class="av"><img src="https://picsum.photos/100/100?1"></div><input placeholder="بم تفكر؟" style="flex:1" onclick="openPub()"></div>
+<div style="display:flex;gap:8px;padding:12px"><button class="btn" style="background:#e4e6eb;color:#111">🎬 ريلز</button><button class="btn" style="background:#e4e6eb;color:#111">📹 بث مباشر</button></div>
+<div style="padding:12px;text-align:center;background:#f0f2f5;margin:12px;border-radius:10px">📋 إدارة المنشورات</div>
+<div style="padding:0 12px;display:flex;justify-content:space-between"><b>الصور</b><span style="color:#1877f2">عرض الكل</span></div>
+<div class="photoGrid">
+<img src="https://picsum.photos/300/300?40"><img src="https://picsum.photos/300/300?41"><img src="https://picsum.photos/300/300?42"><img src="https://picsum.photos/300/300?43"><img src="https://picsum.photos/300/300?44"><img src="https://picsum.photos/300/300?45"><img src="https://picsum.photos/300/300?46"><img src="https://picsum.photos/300/300?47"><img src="https://picsum.photos/300/300?48">
 </div>
 </div>
-<div id="sProf" class="hidden">
-<div style="height:150px;background:linear-gradient(90deg,#1877f2,#7b2ff7)"></div>
-<div style="text-align:center;margin-top:-45px">
-<div class="av" id="bigAv" style="width:90px;height:90px;font-size:32px;margin:auto;border:4px solid #fff">O</div>
-<h2 id="pName">Oussama</h2>
-<p id="pCity">Kenitra • ديما معاك ❤️</p>
+
+<!-- Publish Sheet -->
+<div id="pubSheet" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:flex;align-items:flex-end"><div style="background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px"><h3>نشر منشور</h3><textarea id="pubTxt" placeholder="بم تفكر؟"></textarea><label style="display:block;background:#f0f2f5;padding:14px;border-radius:10px;text-align:center;font-weight:800">📁 هز صورة / فيديو من التيليفون<input id="fileInp" type="file" accept="image/*,video/*" style="display:none"></label><div id="preview"></div><button class="btn" onclick="doPublish()">نشر الآن 🚀</button><button class="btn" style="background:#e4e6eb;color:#111;margin-top:8px" onclick="closePub()">إلغاء</button></div></div>
+
+<!-- Bottom Nav -->
+<div class="bottom">
+<div class="on" onclick="go('home',this)">🏠</div>
+<div onclick="go('reels',this)">🎬<b class="badgeN" style="top:-2px">+9</b></div>
+<div onclick="go('souk',this)">🛒</div>
+<div onclick="go('home',this)">🎮</div>
+<div onclick="go('notif',this)">🔔<b class="badgeN" style="top:-2px">+9</b></div>
+<div onclick="go('prof',this)"><img src="https://picsum.photos/100/100?1"></div>
 </div>
-<div class="card">
-<div style="display:flex;justify-content:space-around;text-align:center">
-<div><b id="pCount">0</b><br><small>منشور</small></div>
-<div><b>1.2K</b><br><small>صديق</small></div>
-<div><b>3.4K</b><br><small>متابع</small></div>
-</div>
-<div style="display:flex;gap:6px;margin-top:10px">
-<button class="btn" onclick="openPub('post')">+ نشر</button>
-<button class="btn btnGray" onclick="doLogout()">خروج</button>
-</div>
-</div>
-<div class="card"><b>منشوراتي</b><div id="myPosts"></div></div>
-</div>
-<div id="pubSheet" class="sheet hidden">
-<div>
-<h3 id="pubTitle">نشر منشور</h3>
-<p style="color:#65676b;font-size:13px">هز تصويرة أو فيديو من التيليفون ديالك 📱</p>
-<textarea id="pubTxt" placeholder="بماذا تفكر؟"></textarea>
-<label style="display:block;background:#f0f2f5;padding:14px;border-radius:10px;text-align:center;font-weight:800;cursor:pointer">📁 هز صورة / فيديو من التيليفون<input id="fileInp" type="file" accept="image/*,video/*" style="display:none"></label>
-<div id="preview"></div>
-<input id="pubMedia" placeholder="أو حط لينك صورة (اختياري)">
-<button class="btn" onclick="doPublish()">نشر الآن 🚀</button>
-<button class="btn btnGray" onclick="closePub()">إلغاء</button>
-</div>
-</div>
-</div>
-<div id="bottomNav" class="nav hidden">
-<div class="on" onclick="showTab('home')"><span>🏠</span>الرئيسية</div>
-<div onclick="showTab('reels')"><span>🎬</span>ريلز</div>
-<div onclick="showTab('pages')"><span>📄</span>صفحات</div>
-<div onclick="showTab('msgs')"><span>💬</span>رسائل</div>
-<div onclick="showTab('prof')"><span>👤</span>بروفايل</div>
-</div>
+<div style="position:fixed;top:70px;left:10px;z-index:40;display:flex;gap:6px"><button onclick="go('msgs',null)" style="padding:6px 10px;border-radius:20px;border:1px solid #ddd;background:#fff">💬 دردشات</button><button onclick="go('menu',null)" style="padding:6px 10px;border-radius:20px;border:1px solid #ddd;background:#fff">☰ القائمة</button></div>
+
 <script>
-function el(id){
-return document.getElementById(id);
-}
-var users={};
-var posts=[];
-var reels=[];
-var cur=null;
-var pubType='post';
-var fileURL='';
-var curChat=0;
-var curPage=0;
-var pageTab='posts';
-var followed={};
-try{
-users=JSON.parse(localStorage.getItem('mk_users')||'{}');
-}catch(e){
-users={};
-}
-try{
-posts=JSON.parse(localStorage.getItem('mk_posts')||'[]');
-}catch(e){
-posts=[];
-}
-try{
-reels=JSON.parse(localStorage.getItem('mk_reels')||'[]');
-}catch(e){
-reels=[];
-}
-try{
-followed=JSON.parse(localStorage.getItem('mk_follow')||'{}');
-}catch(e){
-followed={};
-}
-if(posts.length===0){
-posts=[
-{name:"MAAKLY",text:"مرحبا بيكم فـ MAAKLY - ديما معاك ❤️",likes:128,img:"https://picsum.photos/600/320?10",type:"post"},
-{name:"أخبار الرياضة",text:"المغرب ربح اليوم ⚽🇲🇦",likes:342,img:"https://picsum.photos/600/320?11",type:"post"},
-{name:"شهيوات مغربية",text:"طاجين اليوم 🍲",likes:210,img:"https://picsum.photos/600/320?12",type:"post"},
-{name:"الضحك معاك",text:"سكيطش جديد 😂",likes:510,img:"https://picsum.photos/600/320?13",type:"post"}
-];
-}
-if(reels.length===0){
-reels=[
-{name:"MAAKLY",text:"كوميديا مغربية 😂",likes:12000,img:"https://picsum.photos/400/600?20"},
-{name:"أخبار الرياضة",text:"أهداف اليوم ⚽",likes:8900,img:"https://picsum.photos/400/600?21"},
-{name:"شهيوات",text:"كسكس الجمعة 🍲",likes:6700,img:"https://picsum.photos/400/600?22"}
-];
-}
-var pages=[
-{id:0,emoji:"⚽",name:"أخبار الرياضة - المغرب",cat:"رياضة • صفحة رسمية",followers:"1.2M",likes:"980K",rating:"4.9",color:"linear-gradient(90deg,#1877f2,#00c6ff)",desc:"كل أخبار المنتخب المغربي والبطولة.",city:"الدار البيضاء • المغرب",phone:"06 00 00 00 00",site:"www.sport-ma.com",posts:["المغرب ربح 3-0 ⚽🔥","تشكيلة اليوم","ملخص المباراة 🎬"],products:[{n:"تيشيرت المغرب",p:"299 درهم",e:"👕"},{n:"كاسكيطة",p:"99 درهم",e:"🧢"},{n:"كرة أصلية",p:"199 درهم",e:"⚽"}]},
-{id:1,emoji:"😂",name:"الضحك معاك",cat:"كوميديا • ترفيه",followers:"890K",likes:"760K",rating:"4.8",color:"linear-gradient(90deg,#ff7a5c,#f02849)",desc:"فيديوهات ضحك مغربية كل نهار.",city:"الرباط • المغرب",phone:"06 11 22 33 44",site:"www.dahk.com",posts:["سكيطش جديد 😂","مقلب فصحابي","تحدي الضحك"],products:[{n:"تيشيرت ضحك",p:"149 درهم",e:"👕"},{n:"كوب",p:"79 درهم",e:"☕"}]},
-{id:2,emoji:"🍳",name:"شهيوات مغربية",cat:"طبخ • وصفات",followers:"650K",likes:"620K",rating:"5.0",color:"linear-gradient(90deg,#11998e,#38ef7d)",desc:"ألذ الشهيوات المغربية.",city:"فاس • المغرب",phone:"06 55 44 33 22",site:"www.chiwat.ma",posts:["طاجين اليوم 🍲","كسكس الجمعة","حلوى العيد"],products:[{n:"كتاب وصفات",p:"120 درهم",e:"📖"},{n:"طاجين فخار",p:"180 درهم",e:"🍲"}]},
-{id:3,emoji:"🎬",name:"أفلام ومسلسلات",cat:"سينما • ترفيه",followers:"2.1M",likes:"1.8M",rating:"4.7",color:"linear-gradient(90deg,#7b2ff7,#ff2e63)",desc:"جديد الأفلام المغربية والعالمية.",city:"طنجة • المغرب",phone:"06 99 88 77 66",site:"www.films.ma",posts:["فيلم جديد 🎬","أفضل 10 أفلام","تريلر حصري"],products:[{n:"تذكرة سينما",p:"60 درهم",e:"🎟️"}]},
-{id:4,emoji:"🎵",name:"موسيقى مغربية",cat:"موسيقى",followers:"980K",likes:"870K",rating:"4.9",color:"linear-gradient(90deg,#f59e0b,#ef4444)",desc:"راي، شعبي، راب مغربي.",city:"كازا • المغرب",phone:"06 12 34 56 78",site:"www.music-ma.com",posts:["أغنية جديدة 🎵","كليب حصري","حفلة مباشرة"],products:[{n:"تيشيرت",p:"130 درهم",e:"👕"}]},
-{id:5,emoji:"👗",name:"موضة مغربية",cat:"موضة • تسوق",followers:"720K",likes:"690K",rating:"4.8",color:"linear-gradient(90deg,#ec4899,#8b5cf6)",desc:"قفطان، جلابة، موضة عصرية.",city:"مراكش • المغرب",phone:"06 22 33 44 55",site:"www.mode-ma.com",posts:["قفطان جديد 👗","تخفيضات","موديلات العيد"],products:[{n:"قفطان",p:"899 درهم",e:"👗"},{n:"جلابة",p:"499 درهم",e:"🧕"}]},
-{id:6,emoji:"💻",name:"تكنولوجيا",cat:"تقنية • أخبار",followers:"540K",likes:"510K",rating:"4.6",color:"linear-gradient(90deg,#0ea5e9,#6366f1)",desc:"جديد الهواتف والتطبيقات.",city:"الرباط • المغرب",phone:"06 33 44 55 66",site:"www.tech-ma.com",posts:["هاتف جديد 💻","مراجعة","نصائح"],products:[{n:"سماعات",p:"249 درهم",e:"🎧"}]},
-{id:7,emoji:"✈️",name:"سافر معانا",cat:"سياحة • سفر",followers:"1.5M",likes:"1.3M",rating:"4.9",color:"linear-gradient(90deg,#06b6d4,#3b82f6)",desc:"أجمل بلايص المغرب والعالم.",city:"أكادير • المغرب",phone:"06 44 55 66 77",site:"www.safar.com",posts:["شفشاون 💙","الصحراء","رحلة جديدة"],products:[{n:"رحلة شفشاون",p:"499 درهم",e:"✈️"}]}
+function el(id){return document.getElementById(id);}
+var posts=[
+{name:"Belle Velasco",time:"محتوى ذكاء اصطناعي • 1 س",text:"",img:"https://picsum.photos/600/500?50",likes:"1.2K",comments:"89"},
+{name:"Ferda Kch",time:"الآن • 🌍",text:"K-1 & MUAY THAI - ديما معاك ❤️",img:"https://picsum.photos/600/400?51",likes:"342",comments:"45"},
+{name:"MAAKLY",time:"الآن • 🌍",text:"مرحبا بيكم فـ MAAKLY - ديما معاك ❤️",img:"https://picsum.photos/600/320?10",likes:"128",comments:"12"}
 ];
 var chats=[
-{name:"Salma",last:"صافي واخا، نتلاقاو غدا؟",msgs:[{t:"سلام، كيداير؟",me:0},{t:"الحمد لله، وانت؟",me:1}]},
-{name:"Youssef",last:"شفت الريلز الجديد؟",msgs:[{t:"شفت الريلز الجديد؟",me:0}]},
-{name:"Imane",last:"ضحكتيني 😂",msgs:[{t:"ضحكتيني 😂",me:0}]}
+{name:"Atika Khalid",last:"الرسائل والمكالمات مؤمنة بالتشفير... • 7:29 م",time:"7:29 م",img:"https://picsum.photos/100/100?60"},
+{name:"Deadly Descent",last:"تم إرسال مرفق بواسطة Deadl... • 4:46 ص",time:"4:46 ص",img:"https://picsum.photos/100/100?61"},
+{name:"Creator assistant",last:"تبارك الله! المنشور ديالك اللي حطيت... • الأحد",time:"الأحد",img:"https://picsum.photos/100/100?62"},
+{name:"Mi Princes",last:"الرسائل والمكالمات مؤمنة بالتشفير... • الأحد",time:"الأحد",img:"https://picsum.photos/100/100?63"}
 ];
-function save(){
-localStorage.setItem('mk_users',JSON.stringify(users));
-localStorage.setItem('mk_posts',JSON.stringify(posts));
-localStorage.setItem('mk_reels',JSON.stringify(reels));
-localStorage.setItem('mk_follow',JSON.stringify(followed));
-}
-function toggleReg(){
-el('reg').classList.toggle('hidden');
-}
-function doRegister(){
-var n=el('rN').value.trim();
-var e=el('rE').value.trim();
-var p=el('rP').value;
-var c=el('rC').value.trim()||'المغرب';
-if(!n||!e||!p){
-el('rM').innerText='عمر كولشي';
-return;
-}
-if(users[e]){
-el('rM').innerText='هاد الحساب كاين من قبل';
-return;
-}
-users[e]={name:n,pass:p,city:c};
-save();
-el('rM').style.color='green';
-el('rM').innerText='تم! دخل دابا';
-}
-function doLogin(){
-var e=el('lE').value.trim();
-var p=el('lP').value;
-if(!users[e]){
-el('lM').innerText='هاد الحساب ما كاينش، دير إنشاء حساب';
-return;
-}
-if(users[e].pass!==p){
-el('lM').innerText='كلمة السر غالطة';
-return;
-}
-cur=e;
-localStorage.setItem('mk_cur',e);
-openApp();
-}
-function openApp(){
-el('login').classList.add('hidden');
-el('app').classList.remove('hidden');
-el('bottomNav').classList.remove('hidden');
-el('pubSheet').classList.add('hidden');
-var u=users[cur];
-el('myAv').innerText=u.name.charAt(0);
-el('bigAv').innerText=u.name.charAt(0);
-el('pName').innerText=u.name;
-el('pCity').innerText=u.city+' • ديما معاك ❤️';
-render();
-}
-function render(){
-var fh='';
+var fileURL='';
+function renderFeed(){
+var h='';
 for(var i=0;i<posts.length;i++){
 var p=posts[i];
-var m='';
-if(p.img){
-if(p.type==='video'){
-m='<video src="'+p.img+'" controls></video>';
-}else{
-m='<img src="'+p.img+'">';
+h+='<div class="card"><div class="row"><div class="av"><img src="https://picsum.photos/100/100?'+(70+i)+'"></div><div style="flex:1"><b>'+p.name+'</b><br><small style="color:#65676b">'+p.time+'</small></div><span>✕</span><span>•••</span></div><p style="margin:8px 0">'+p.text+'</p><img class="postImg" src="'+p.img+'"><div class="reacts"><span>❤️😍</span> '+p.likes+' • '+p.comments+' تعليق</div><div class="actions"><button onclick="likePost('+i+',this)">👍 إعجاب</button><button>💬 تعليق</button><button>↗️ مشاركة</button></div></div>';
 }
-}
-fh+='<div class="card"><div class="row"><div class="av">'+p.name.charAt(0)+'</div><div><b>'+p.name+'</b><br><small style="color:#65676b">الآن • 🌍</small></div></div><p style="margin:10px 0">'+p.text+'</p>'+m+'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btnGray" onclick="likePost('+i+')">❤️ '+p.likes+'</button><button class="btn btnGray">💬 تعليق</button><button class="btn btnGray">↗️ مشاركة</button></div></div>';
-}
-el('feed').innerHTML=fh;
-var rh='';
-for(var j=0;j<reels.length;j++){
-var r=reels[j];
-rh+='<div class="card"><div class="reel" style="background-image:url('+r.img+')"><div style="display:flex;justify-content:space-between"><b>🎬 ريلز MAAKLY</b><span>•••</span></div><div><b>'+r.text+'</b><p>@'+r.name+'</p></div><div class="acts"><b>❤️</b><small style="color:#fff">'+r.likes+'</small><b>💬</b><b>↗️</b></div></div></div>';
-}
-el('reelsBox').innerHTML=rh;
-var my=[];
-for(var k=0;k<posts.length;k++){
-if(posts[k].name===users[cur].name){
-my.push(posts[k]);
-}
-}
-el('pCount').innerText=my.length;
-if(my.length===0){
-el('myPosts').innerHTML='<p style="color:#888">ما عندك حتى منشور</p>';
-}else{
-var mh='';
-for(var m=0;m<my.length;m++){
-mh+='<p style="padding:10px;background:#f0f2f5;border-radius:8px;margin:6px 0">'+my[m].text+' ❤️ '+my[m].likes+'</p>';
-}
-el('myPosts').innerHTML=mh;
-}
+el('feed').innerHTML=h;
 var ch='';
 for(var c=0;c<chats.length;c++){
-ch+='<div class="card" onclick="openChat('+c+')"><div class="row"><div class="av">'+chats[c].name.charAt(0)+'</div><div><b>'+chats[c].name+'</b><br><small style="color:#65676b">'+chats[c].last+'</small></div><span style="color:#1877f2">●</span></div></div>';
+ch+='<div class="chatRow"><div class="av" style="width:56px;height:56px"><img src="'+chats[c].img+'"></div><div style="flex:1"><b>'+chats[c].name+'</b><br><small style="color:#65676b">'+chats[c].last+'</small></div><span style="color:#65676b">'+chats[c].time+'</span><span class="dot"></span></div>';
 }
 el('chatList').innerHTML=ch;
-renderPages();
 }
-function renderPages(){
-var q=(el('searchPage')?el('searchPage').value.toLowerCase():'');
-var h='';
-for(var i=0;i<pages.length;i++){
-var pg=pages[i];
-if(q && pg.name.toLowerCase().indexOf(q)===-1){
-continue;
-}
-var isF=followed[pg.id];
-h+='<div class="card" style="padding:0;overflow:hidden"><div class="pageCover" style="background:'+pg.color+'"><span style="background:rgba(0,0,0,.3);padding:6px 10px;border-radius:8px">'+pg.cat+'</span></div><div style="padding:0 12px 12px"><div class="pageLogo">'+pg.emoji+'</div><div><b style="font-size:18px">'+pg.name+' <span class="badge">✓</span></b><br><small style="color:#65676b">'+pg.followers+' متابع • '+pg.likes+' إعجاب • ⭐ '+pg.rating+'</small><p style="margin:6px 0;color:#333">'+pg.desc+'</p></div><div style="display:flex;gap:6px"><button class="btn" style="flex:2" onclick="toggleFollow('+pg.id+',this)">'+(isF?'✓ تمت المتابعة':'➕ متابعة')+'</button><button class="btn btnGray" onclick="showTab(\'msgs\')">💬 رسالة</button><button class="btn btnGray" onclick="openPage('+pg.id+')">👁️ عرض</button></div></div></div>';
-}
-el('pagesList').innerHTML=h||'<div class="card">ما كاين حتى صفحة</div>';
-}
-function openPage(id){
-curPage=id;
-pageTab='posts';
-el('pagesList').classList.add('hidden');
-el('pageDetail').classList.remove('hidden');
-showPageDetail();
-}
-function closePage(){
-el('pageDetail').classList.add('hidden');
-el('pagesList').classList.remove('hidden');
-}
-function setPageTab(t){
-pageTab=t;
-showPageDetail();
-}
-function toggleFollow(id,btn){
-if(followed[id]){
-delete followed[id];
-}else{
-followed[id]=true;
-}
-save();
-renderPages();
-if(el('pageDetail') && !el('pageDetail').classList.contains('hidden')){
-showPageDetail();
-}
-}
-function showPageDetail(){
-var pg=pages[curPage];
-var isF=followed[pg.id];
-var content='';
-if(pageTab==='posts'){
-content='<div class="card"><b>📝 منشورات الصفحة</b>'+pg.posts.map(function(p){return '<p style="padding:12px;background:#f0f2f5;border-radius:10px;margin:8px 0">📌 '+p+'</p>';}).join('')+'</div>';
-}
-if(pageTab==='about'){
-content='<div class="card"><b>ℹ️ حول</b><p style="margin:8px 0">'+pg.desc+'</p><p>📍 '+pg.city+'</p><p>📞 '+pg.phone+'</p><p>🌐 '+pg.site+'</p><p>⭐ التقييم: '+pg.rating+' / 5</p></div>';
-}
-if(pageTab==='shop'){
-content='<div class="card"><b>🛍️ المتجر</b><div style="display:flex;gap:8px;margin-top:8px">'+pg.products.map(function(pr){return '<div class="shopItem"><div style="font-size:32px">'+pr.e+'</div><b>'+pr.n+'</b><br><small>'+pr.p+'</small><br><button class="btn" style="padding:8px;margin-top:6px" onclick="alert(\'تمت الإضافة للسلة 🛒\')">شراء</button></div>';}).join('')+'</div></div>';
-}
-if(pageTab==='reviews'){
-content='<div class="card"><b>⭐ التقييمات - '+pg.rating+'</b><p style="margin:8px 0">⭐⭐⭐⭐⭐ صفحة واعرة بزاف!</p><p>⭐⭐⭐⭐⭐ أحسن صفحة فالمغرب</p><textarea placeholder="كتب رأيك..."></textarea><button class="btn" onclick="alert(\'شكرا على تقييمك ⭐\')">إرسال التقييم</button></div>';
-}
-if(pageTab==='stats'){
-content='<div class="card"><b>📊 إحصائيات الصفحة</b><div style="display:flex;gap:8px;margin-top:10px"><div class="statBox"><b>'+pg.followers+'</b><small>متابع</small></div><div class="statBox"><b>'+pg.likes+'</b><small>إعجاب</small></div><div class="statBox"><b>⭐ '+pg.rating+'</b><small>تقييم</small></div></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn" onclick="alert(\'تم بدء الترويج 📢\')">📢 ترويج الصفحة</button><button class="btn btnGray" onclick="alert(\'تمت جدولة المنشور 📅\')">📅 جدولة</button></div></div>';
-}
-el('pageDetail').innerHTML='<div class="card" style="padding:0;overflow:hidden"><div class="pageCover" style="background:'+pg.color+';height:140px"><span style="background:rgba(0,0,0,.3);padding:6px 10px;border-radius:8px">'+pg.cat+'</span></div><div style="padding:0 12px 12px"><div class="pageLogo">'+pg.emoji+'</div><b style="font-size:20px">'+pg.name+' <span class="badge">✓</span></b><br><small style="color:#65676b">'+pg.followers+' متابع • '+pg.likes+' إعجاب • ⭐ '+pg.rating+'</small><p style="margin:6px 0">'+pg.desc+'</p><div style="display:flex;gap:6px"><button class="btn" style="flex:2" onclick="toggleFollow('+pg.id+',this)">'+(isF?'✓ تمت المتابعة':'➕ متابعة')+'</button><button class="btn btnGray" onclick="showTab(\'msgs\')">💬 رسالة</button><button class="btn btnGray" onclick="closePage()">↩ رجوع</button></div></div></div><div style="display:flex;gap:6px;overflow:auto;padding:0 10px"><div class="chip '+(pageTab==='posts'?'on':'')+'" onclick="setPageTab(\'posts\')">📝 منشورات</div><div class="chip '+(pageTab==='about'?'on':'')+'" onclick="setPageTab(\'about\')">ℹ️ حول</div><div class="chip '+(pageTab==='shop'?'on':'')+'" onclick="setPageTab(\'shop\')">🛍️ المتجر</div><div class="chip '+(pageTab==='reviews'?'on':'')+'" onclick="setPageTab(\'reviews\')">⭐ تقييمات</div><div class="chip '+(pageTab==='stats'?'on':'')+'" onclick="setPageTab(\'stats\')">📊 إحصائيات</div></div>'+content;
-}
-function likePost(i){
-posts[i].likes++;
-save();
-render();
-}
-function showTab(t){
-if(!cur){
-return;
-}
-var map={home:'Home',reels:'Reels',pages:'Pages',msgs:'Msgs',prof:'Prof'};
-var keys=['Home','Reels','Pages','Msgs','Prof'];
-for(var i=0;i<keys.length;i++){
-el('s'+keys[i]).classList.add('hidden');
-el('t'+keys[i]).classList.remove('on');
-}
-el('s'+map[t]).classList.remove('hidden');
-el('t'+map[t]).classList.add('on');
+function likePost(i,btn){posts[i].likes=parseInt(posts[i].likes)+1;renderFeed();}
+function go(t,elm){
+var map={home:'pHome',notif:'pNotif',reels:'pReels',souk:'pSouk',msgs:'pMsgs',menu:'pMenu',prof:'pProf'};
+for(var k in map){el(map[k]).classList.add('hidden');}
+el(map[t]).classList.remove('hidden');
 window.scrollTo(0,0);
-var navs=document.querySelectorAll('#bottomNav div');
-var order=['home','reels','pages','msgs','prof'];
-for(var n=0;n<navs.length;n++){
-if(order[n]===t){
-navs[n].classList.add('on');
-}else{
-navs[n].classList.remove('on');
+if(elm){document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('on');});elm.classList.add('on');}
 }
-}
-}
-function openPub(type){
-if(!cur){
-alert('دخل لحسابك عاد نشر');
-return;
-}
-pubType=type;
-var titles={post:'نشر منشور',photo:'نشر صورة',video:'نشر فيديو',reel:'نشر ريلز'};
-el('pubTitle').innerText=titles[type];
-el('pubTxt').value='';
-el('pubMedia').value='';
-el('preview').innerHTML='';
-fileURL='';
-el('fileInp').value='';
-el('pubSheet').classList.remove('hidden');
-}
-function closePub(){
-el('pubSheet').classList.add('hidden');
-}
+function openPub(){el('pubSheet').classList.remove('hidden');}
+function closePub(){el('pubSheet').classList.add('hidden');}
 el('fileInp').addEventListener('change',function(){
-var f=this.files[0];
-if(!f){
-return;
-}
+var f=this.files[0];if(!f)return;
 fileURL=URL.createObjectURL(f);
-if(f.type.indexOf('video')===0){
-el('preview').innerHTML='<video src="'+fileURL+'" controls></video><p style="color:green">✅ فيديو من التيليفون واجد</p>';
-}else{
-el('preview').innerHTML='<img src="'+fileURL+'"><p style="color:green">✅ تصويرة من التيليفون واجدة</p>';
-}
+el('preview').innerHTML='<img src="'+fileURL+'" style="width:100%;margin-top:8px"><p style="color:green">✅ واجد</p>';
 });
 function doPublish(){
-if(!cur){
-return;
-}
 var t=el('pubTxt').value.trim()||'منشور جديد';
-var u=users[cur];
-var img=fileURL||el('pubMedia').value.trim();
-if(pubType==='reel'){
-reels.unshift({name:u.name,text:t,likes:0,img:img||('https://picsum.photos/400/600?'+Math.floor(Math.random()*100))});
-save();
-closePub();
-showTab('reels');
-}else{
-posts.unshift({name:u.name,text:t,likes:0,img:img,type:(pubType==='video'?'video':'post')});
-save();
-closePub();
-showTab('home');
+posts.unshift({name:"Ferda Kch",time:"الآن • 🌍",text:t,img:fileURL||"https://picsum.photos/600/400?"+Math.floor(Math.random()*100),likes:0,comments:0});
+closePub();go('home',document.querySelector('.bottom div'));renderFeed();
 }
-render();
-alert('تم النشر بنجاح 🎉');
-}
-function openChat(i){
-curChat=i;
-el('chatOpen').classList.remove('hidden');
-el('chatName').innerText=chats[i].name;
-el('chatAv').innerText=chats[i].name.charAt(0);
-showMsgs();
-}
-function showMsgs(){
-var h='';
-for(var i=0;i<chats[curChat].msgs.length;i++){
-var m=chats[curChat].msgs[i];
-h+='<div class="chatB '+(m.me?'me':'other')+'">'+m.t+'</div>';
-}
-el('chatMsgs').innerHTML=h;
-}
-function sendMsg(){
-var v=el('msgInp').value.trim();
-if(!v){
-return;
-}
-chats[curChat].msgs.push({t:v,me:1});
-chats[curChat].last=v;
-el('msgInp').value='';
-showMsgs();
-render();
-}
-function doLogout(){
-localStorage.removeItem('mk_cur');
-location.reload();
-}
-var saved=localStorage.getItem('mk_cur');
-if(saved && users[saved]){
-cur=saved;
-openApp();
-}
+renderFeed();
 </script>
 </body>
 </html>
