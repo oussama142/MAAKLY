@@ -5,21 +5,136 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAAKLY - ديما معاك</title>
 <style>
-body{margin:0;font-family:system-ui;background:#fff;text-align:center}
-.top{background:#1877f2;color:#fff;padding:18px;font-size:28px;font-weight:900}
-.box{padding:30px 16px}
-input{display:block;width:90%;max-width:320px;margin:10px auto;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:16px}
-button{width:90%;max-width:320px;padding:13px;background:#1877f2;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui;background:#f0f2f5;color:#111;padding-bottom:80px}
+.top{background:linear-gradient(90deg,#1877f2,#7b2ff7);color:#fff;padding:14px;text-align:center;font-size:28px;font-weight:900;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0003}
+.top small{display:block;font-size:13px;font-weight:400;opacity:.9}
+.card{background:#fff;margin:12px;border-radius:16px;padding:15px;box-shadow:0 2px 8px #0001}
+input,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#f9f9f9}
+button{width:100%;padding:14px;background:#1877f2;color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+button.green{background:#42b72a}button.gray{background:#e4e6eb;color:#111}button.purple{background:#7b2ff7}button.orange{background:#ff6a00}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#1877f2,#9b30ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex-shrink:0}
+.row{display:flex;gap:12px;align-items:center}
+.flex{display:flex;gap:10px;overflow-x:auto;padding:5px 0}
+.story{width:120px;height:180px;border-radius:16px;color:#fff;padding:12px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;box-shadow:0 3px 10px #0002}
+.story span{background:#fff;color:#111;padding:4px 8px;border-radius:20px;font-size:12px;width:fit-content}
+.tabs{display:flex;background:#fff;margin:12px;border-radius:14px;padding:5px;gap:5px}
+.tabs div{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
+.tabs div.active{background:#1877f2;color:#fff}
+.hidden{display:none}
+.reel{background:#000;color:#fff;border-radius:16px;height:380px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.reel h3{font-size:22px}.reel p{opacity:.9}
+.reel .actions{position:absolute;left:12px;bottom:60px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.reel .actions b{background:#fff;color:#111;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.pageBox{display:flex;gap:12px;align-items:center;background:#f8f9fa;padding:12px;border-radius:12px;margin:8px 0}
+.pageBox img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.badge{background:#ff3b30;color:#fff;font-size:11px;padding:2px 7px;border-radius:20px}
+.nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 5px;z-index:20}
+.nav div{flex:1;text-align:center;font-weight:800;color:#1877f2;cursor:pointer;font-size:14px}
+.nav div span{display:block;font-size:22px}
+.profileHead{background:linear-gradient(180deg,#1877f2,#7b2ff7);color:#fff;padding:25px 15px;text-align:center;border-radius:0 0 20px 20px}
+.profileHead .big{width:90px;height:90px;border-radius:50%;background:#fff;color:#1877f2;font-size:45px;display:flex;align-items:center;justify-content:center;margin:auto;font-weight:900;border:4px solid #fff}
+.stat{display:flex;justify-content:space-around;margin:12px 0;text-align:center}
+.stat b{display:block;font-size:19px}
+.msg{background:#e7f3ff;padding:10px 14px;border-radius:16px;margin:6px 0;width:fit-content;max-width:85%}
+.msg.me{background:#1877f2;color:#fff;margin-right:auto}
 </style>
 </head>
 <body>
-<div class="top">MAAKLY</div>
-<div class="box">
-<h2>ديما معاك</h2>
-<input placeholder="البريد أو رقم الهاتف">
-<input type="password" placeholder="كلمة السر">
-<button>تسجيل الدخول</button>
-<p>مرحبا بيك في MAAKLY</p>
+<div class="top">MAAKLY<small>ديما معاك ❤️</small></div>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<div class="card" style="max-width:420px;margin:20px auto;text-align:center">
+<h2 style="margin-bottom:5px">مرحبا بيك في MAAKLY</h2>
+<p style="color:#666;margin-bottom:10px">دخل لحسابك ولا دير حساب جديد</p>
+<input id="lEmail" placeholder="البريد أو رقم الهاتف">
+<input id="lPass" type="password" placeholder="كلمة السر">
+<button onclick="login()">تسجيل الدخول</button>
+<p id="lMsg" style="color:red;margin-top:8px"></p>
+<hr style="margin:15px 0">
+<button class="green" onclick="showReg()">إنشاء حساب جديد</button>
+<p style="font-size:12px;color:#888;margin-top:12px">بالتسجيل كتوافق على شروط MAAKLY</p>
 </div>
+<div id="regBox" class="card hidden" style="max-width:420px;margin:auto">
+<h3>حساب جديد في MAAKLY</h3>
+<input id="rName" placeholder="الاسم الكامل - مثال: أسامة">
+<input id="rEmail" placeholder="البريد أو رقم الهاتف">
+<input id="rPass" type="password" placeholder="كلمة السر - على الأقل 4 حروف">
+<input id="rCity" placeholder="المدينة - مثال: الدار البيضاء">
+<button class="green" onclick="register()">إنشاء الحساب مجانا</button>
+<p id="rMsg" style="color:red;margin-top:8px"></p>
+</div>
+</div>
+
+<!-- APP -->
+<div id="appPage" class="hidden">
+<div class="card"><div class="row"><div class="avatar" id="myAvatar">M</div><div><b id="myName">مستخدم</b><br><small style="color:#666" id="myCity">المغرب</small></div><span class="badge" style="margin-right:auto">متصل 🟢</span></div>
+<textarea id="postText" rows="2" placeholder="شنو كتفكر؟ شارك مع صحابك..."></textarea>
+<div class="flex"><button class="gray" onclick="addPost()">📝 نشر</button><button class="purple" onclick="addPhotoPost()">🖼️ صورة</button><button class="orange" onclick="goReels()">🎬 ريلز</button></div>
+</div>
+
+<div class="tabs"><div id="tabHome" class="active" onclick="showTab('home')">🏠 الرئيسية</div><div id="tabReels" onclick="showTab('reels')">🎬 ريلز</div><div id="tabPages" onclick="showTab('pages')">📄 صفحات</div><div id="tabProfile" onclick="showTab('profile')">👤 بروفايل</div></div>
+
+<!-- HOME -->
+<div id="secHome">
+<div class="card"><b>🔥 ستوري</b><div class="flex" style="margin-top:10px">
+<div class="story" style="background:linear-gradient(180deg,#1877f2,#000)"><span>+ ستوري</span>ستوري ديالك</div>
+<div class="story" style="background:linear-gradient(180deg,#ff5e3a,#ff2a68)"><span>⚽ رياضة</span>المغرب ربح!</div>
+<div class="story" style="background:linear-gradient(180deg,#00c6ff,#0072ff)"><span>😂 كوميديا</span>ضحك معانا</div>
+<div class="story" style="background:linear-gradient(180deg,#7b2ff7,#2f80ed)"><span>🍳 طبخ</span>شهيوات اليوم</div>
+<div class="story" style="background:linear-gradient(180deg,#11998e,#38ef7d)"><span>🌍 أخبار</span>أخبار اليوم</div>
+</div></div>
+<div id="feed"></div>
+<div class="card"><b>💬 رسائل سريعة</b><div class="msg">سلام، كيداير؟</div><div class="msg me">لاباس الحمد لله، ونتا؟</div><input id="msgInput" placeholder="كتب رسالة..."><button class="gray" onclick="sendMsg()">إرسال</button><div id="msgList"></div></div>
+</div>
+
+<!-- REELS -->
+<div id="secReels" class="hidden">
+<div class="card"><div class="reel" style="background:linear-gradient(180deg,#111,#7b2ff7)"><h3>🎬 ريلز MAAKLY</h3><div><b>كوميديا مغربية 😂</b><p>أحسن لقطات الضحك - 1.2M مشاهدة</p></div><div class="actions"><b>❤️</b><b>💬</b><b>↗️</b></div></div><div class="flex" style="margin-top:10px"><button onclick="likeReel(this)">❤️ إعجاب 12K</button><button class="gray" onclick="alert('تمت المشاركة!')">↗️ مشاركة</button></div></div>
+<div class="card"><div class="reel" style="background:linear-gradient(180deg,#111,#ff5e3a)"><h3>⚽ أهداف اليوم</h3><div><b>أهداف رائعة</b><p>شوف الأهداف ديال اليوم - 890K مشاهدة</p></div><div class="actions"><b>❤️</b><b>💬</b><b>↗️</b></div></div></div>
+<div class="card"><div class="reel" style="background:linear-gradient(180deg,#111,#11998e)"><h3>🍳 طبخ مغربي</h3><div><b>طاجين في 5 دقايق</b><p>وصفة ساهلة وبنينة - 450K مشاهدة</p></div><div class="actions"><b>❤️</b><b>💬</b><b>↗️</b></div></div></div>
+</div>
+
+<!-- PAGES -->
+<div id="secPages" class="hidden">
+<div class="card"><b>📄 صفحات مقترحة ليك</b>
+<div class="pageBox"><img src="https://picsum.photos/100/100?1"><div><b>أخبار الرياضة - المغرب ⚽</b><br><small>1.2M متابع</small></div><button style="width:80px;padding:8px" onclick="follow(this)">متابعة</button></div>
+<div class="pageBox"><img src="https://picsum.photos/100/100?2"><div><b>الضحك معاك 😂</b><br><small>890K متابع</small></div><button style="width:80px;padding:8px" onclick="follow(this)">متابعة</button></div>
+<div class="pageBox"><img src="https://picsum.photos/100/100?3"><div><b>شهيوات مغربية 🍳</b><br><small>650K متابع</small></div><button style="width:80px;padding:8px" onclick="follow(this)">متابعة</button></div>
+<div class="pageBox"><img src="https://picsum.photos/100/100?4"><div><b>أخبار المغرب والعالم 🌍</b><br><small>2.1M متابع</small></div><button style="width:80px;padding:8px" onclick="follow(this)">متابعة</button></div>
+</div>
+</div>
+
+<!-- PROFILE -->
+<div id="secProfile" class="hidden">
+<div class="profileHead"><div class="big" id="bigAvatar">M</div><h2 id="pName" style="margin-top:10px">مستخدم</h2><p id="pCity">المغرب • ديما معاك</p></div>
+<div class="card"><div class="stat"><div><b id="pPosts">0</b><span>منشور</span></div><div><b>128</b><span>صديق</span></div><div><b>340</b><span>متابع</span></div></div><button onclick="alert('تم تعديل البروفايل!')">✏️ تعديل البروفايل</button><button class="gray" style="margin-top:8px" onclick="logout()">🚪 تسجيل الخروج</button></div>
+<div class="card"><b>📸 منشوراتي</b><div id="myPosts"></div></div>
+</div>
+</div>
+
+<div id="bottomNav" class="nav hidden"><div onclick="showTab('home')"><span>🏠</span>الرئيسية</div><div onclick="showTab('reels')"><span>🎬</span>ريلز</div><div onclick="showTab('pages')"><span>📄</span>صفحات</div><div onclick="showTab('profile')"><span>👤</span>بروفايل</div></div>
+
+<script>
+let users=JSON.parse(localStorage.getItem('maakly_users')||'{}');
+let posts=JSON.parse(localStorage.getItem('maakly_posts')||'[{"name":"MAAKLY الرسمية","text":"مرحبا بيكم في MAAKLY - ديما معاك ❤️ شاركو معانا أول منشور ديالكم!","likes":128,"img":"https://picsum.photos/600/300?10"},{"name":"أخبار الرياضة","text":"المغرب ربح اليوم! مبروك علينا كاملين ⚽🇲🇦","likes":342,"img":"https://picsum.photos/600/300?11"},{"name":"شهيوات مغربية","text":"طاجين اليوم 😋 شكون كيبغي الطاجين؟","likes":215,"img":"https://picsum.photos/600/300?12"},{"name":"الضحك معاك","text":"واحد النكتة... 😂😂","likes":520,"img":""}]');
+function save(){localStorage.setItem('maakly_users',JSON.stringify(users));localStorage.setItem('maakly_posts',JSON.stringify(posts));}
+function showReg(){document.getElementById('regBox').classList.remove('hidden');document.getElementById('regBox').scrollIntoView()}
+function register(){let n=document.getElementById('rName').value.trim(),e=document.getElementById('rEmail').value.trim(),p=document.getElementById('rPass').value,c=document.getElementById('rCity').value.trim()||'المغرب';if(!n||!e||!p){document.getElementById('rMsg').innerText='عمر جميع الخانات';return}if(p.length<4){document.getElementById('rMsg').innerText='كلمة السر خاصها تكون 4 حروف على الأقل';return}if(users[e]){document.getElementById('rMsg').innerText='هاد الحساب كاين من قبل';return}users[e]={name:n,pass:p,city:c};save();document.getElementById('rMsg').style.color='green';document.getElementById('rMsg').innerText='تم إنشاء الحساب! دخل دابا بالبريد وكلمة السر';}
+function login(){let e=document.getElementById('lEmail').value.trim(),p=document.getElementById('lPass').value;if(!users[e]){document.getElementById('lMsg').innerText='هاد الحساب ما كاينش، دير إنشاء حساب جديد';return}if(users[e].pass!==p){document.getElementById('lMsg').innerText='كلمة السر غالطة، حاول مرة أخرى';return}localStorage.setItem('maakly_current',e);openApp();}
+function openApp(){let e=localStorage.getItem('maakly_current');if(!e||!users[e])return;document.getElementById('loginPage').classList.add('hidden');document.getElementById('appPage').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');document.getElementById('myName').innerText=users[e].name;document.getElementById('myCity').innerText=users[e].city;document.getElementById('myAvatar').innerText=users[e].name[0];document.getElementById('bigAvatar').innerText=users[e].name[0];document.getElementById('pName').innerText=users[e].name;document.getElementById('pCity').innerText=users[e].city+' • ديما معاك';render();}
+function render(){let e=localStorage.getItem('maakly_current');let my=posts.filter(p=>p.name===users[e].name);document.getElementById('pPosts').innerText=my.length;document.getElementById('feed').innerHTML=posts.map((p,i)=>'<div class="card"><div class="row"><div class="avatar">'+p.name[0]+'</div><b>'+p.name+'</b><span style="color:#888;font-size:12px">• الآن</span></div><p style="margin:10px 0;font-size:16px">'+p.text+'</p>'+(p.img?'<img src="'+p.img+'" style="width:100%;border-radius:12px">':'')+'<div class="flex" style="margin-top:10px"><button class="gray" style="flex:1" onclick="like('+i+')">❤️ '+p.likes+'</button><button class="gray" style="flex:1">💬 تعليق</button><button class="gray" style="flex:1">↗️ مشاركة</button></div></div>').join('');document.getElementById('myPosts').innerHTML=my.length?my.map(p=>'<p style="padding:10px;background:#f8f9fa;border-radius:10px;margin:8px 0">'+p.text+' ❤️ '+p.likes+'</p>').join(''):'<p style="color:#888">ما عندك حتى منشور، نشر أول واحد!</p>';}
+function like(i){posts[i].likes++;save();render();}
+function likeReel(b){b.innerText='❤️ تم الإعجاب!';}
+function follow(b){b.innerText='تمت المتابعة ✓';b.style.background='#42b72a';}
+function addPost(){let t=document.getElementById('postText').value.trim();if(!t)return;let e=localStorage.getItem('maakly_current');posts.unshift({name:users[e].name,text:t,likes:0,img:''});save();document.getElementById('postText').value='';render();alert('تم النشر! ✅');}
+function addPhotoPost(){let t=document.getElementById('postText').value.trim()||'صورة جديدة من MAAKLY 📸';let e=localStorage.getItem('maakly_current');posts.unshift({name:users[e].name,text:t,likes:0,img:'https://picsum.photos/600/300?'+Math.floor(Math.random()*100)});save();render();}
+function sendMsg(){let v=document.getElementById('msgInput').value.trim();if(!v)return;document.getElementById('msgList').innerHTML+='<div class="msg me">'+v+'</div>';document.getElementById('msgInput').value='';}
+function showTab(t){['home','reels','pages','profile'].forEach(x=>{document.getElementById('sec'+x[0].toUpperCase()+x.slice(1)).classList.add('hidden');document.getElementById('tab'+x[0].toUpperCase()+x.slice(1)).classList.remove('active')});document.getElementById('sec'+t[0].toUpperCase()+t.slice(1)).classList.remove('hidden');document.getElementById('tab'+t[0].toUpperCase()+t.slice(1)).classList.add('active');window.scrollTo(0,0);}
+function goReels(){showTab('reels');}
+function logout(){localStorage.removeItem('maakly_current');location.reload();}
+let cur=localStorage.getItem('maakly_current');if(cur&&users[cur])openApp();
+</script>
 </body>
 </html>
