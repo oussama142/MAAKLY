@@ -1,114 +1,263 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAAKLY - ديما معاك</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui;background:#f0f2f5;padding-bottom:70px}
-.top{background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px #0001}
-.top b{font-size:26px;color:#1877f2}.ic{width:38px;height:38px;background:#f0f2f5;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.card{background:#fff;margin:10px;border-radius:8px;padding:12px;box-shadow:0 1px 3px #0001}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui;background:#f0f2f5;padding-bottom:75px}
+.top{background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.top b{font-size:26px;color:#1877f2}
+.ic{width:38px;height:38px;background:#f0f2f5;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;margin:10px;border-radius:8px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:8px;font-size:15px;background:#f0f2f5;outline:none}
-.btn{width:100%;padding:12px;border:0;border-radius:8px;font-weight:900;color:#fff;background:#1877f2}
-.btnG{background:#42b72a}.btnGray{background:#e4e6eb;color:#111}
+textarea{min-height:70px;resize:none}
+.btn{width:100%;padding:12px;border:0;border-radius:8px;font-weight:900;color:#fff;background:#1877f2;cursor:pointer}
+.btnG{background:#42b72a}
+.btnGray{background:#e4e6eb;color:#111}
 .av{width:44px;height:44px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
 .row{display:flex;gap:10px;align-items:center}
-.tabs{display:flex;background:#fff;margin:10px;border-radius:8px;padding:5px;gap:5px}.tabs div{flex:1;text-align:center;padding:10px;border-radius:6px;font-weight:800;color:#65676b;cursor:pointer}.tabs div.on{background:#1877f2;color:#fff}
-.hidden{display:none}.story{width:110px;height:170px;border-radius:10px;color:#fff;padding:10px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;font-weight:800}
-.reel{background:#000;color:#fff;border-radius:10px;height:420px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.reel .acts{position:absolute;left:10px;bottom:60px;text-align:center;display:flex;flex-direction:column;gap:8px}.reel .acts b{background:#fff;color:#111;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px}.nav div{flex:1;text-align:center;color:#65676b;font-size:12px;font-weight:700;cursor:pointer}.nav div.on{color:#1877f2}.nav span{display:block;font-size:22px}
-.sheet{position:fixed;inset:0;background:#0008;z-index:99;display:flex;align-items:flex-end}.sheet>div{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:16px;max-height:90vh;overflow:auto}
-.chatB{padding:10px 14px;border-radius:18px;max-width:80%;margin:6px 0}.me{background:#0084ff;color:#fff;margin-left:auto}.other{background:#e4e6eb}
+.tabs{display:flex;background:#fff;margin:10px;border-radius:8px;padding:5px;gap:5px}
+.tabs div{flex:1;text-align:center;padding:10px;border-radius:6px;font-weight:800;color:#65676b;cursor:pointer}
+.tabs div.on{background:#1877f2;color:#fff}
+.hidden{display:none!important}
+.story{width:110px;height:170px;border-radius:10px;color:#fff;padding:10px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;font-weight:800}
+.reel{background:#222;color:#fff;border-radius:10px;height:420px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background-size:cover!important;background-position:center!important}
+.reel .acts{position:absolute;left:10px;bottom:60px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.reel .acts b{background:#fff;color:#111;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px;z-index:20}
+.nav div{flex:1;text-align:center;color:#65676b;font-size:12px;font-weight:700;cursor:pointer}
+.nav div.on{color:#1877f2}
+.nav span{display:block;font-size:22px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:flex;align-items:flex-end}
+.sheet>div{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:16px;max-height:92vh;overflow:auto}
+.chatB{padding:10px 14px;border-radius:18px;max-width:80%;margin:6px 0}
+.me{background:#0084ff;color:#fff;margin-left:auto}
+.other{background:#e4e6eb}
 img,video{width:100%;border-radius:8px;margin-top:8px}
 </style>
 </head>
 <body>
 
-<!-- LOGIN بحال فيسبوك -->
+<!-- LOGIN -->
 <div id="login">
 <div style="text-align:center;padding:30px 10px"><h1 style="color:#1877f2;font-size:48px">MAAKLY</h1><p>ديما معاك ❤️</p></div>
-<div class="card"><input id="lE" placeholder="البريد أو رقم الهاتف"><input id="lP" type="password" placeholder="كلمة السر"><button class="btn" onclick="login()">تسجيل الدخول</button><p id="lM" style="color:red;text-align:center"></p><p style="text-align:center;color:#1877f2;margin:10px">نسيت كلمة السر؟</p><hr><button class="btn btnG" onclick="document.getElementById('reg').classList.toggle('hidden')">إنشاء حساب جديد</button></div>
-<div id="reg" class="card hidden"><input id="rN" placeholder="الاسم الكامل"><input id="rE" placeholder="البريد أو الهاتف"><input id="rP" type="password" placeholder="كلمة السر"><input id="rC" placeholder="المدينة"><button class="btn btnG" onclick="register()">إنشاء الحساب</button><p id="rM" style="color:red;text-align:center"></p></div>
+<div class="card">
+<input id="lE" placeholder="البريد أو رقم الهاتف">
+<input id="lP" type="password" placeholder="كلمة السر">
+<button class="btn" onclick="doLogin()">تسجيل الدخول</button>
+<p id="lM" style="color:red;text-align:center"></p>
+<p style="text-align:center;color:#1877f2;margin:10px">نسيت كلمة السر؟</p><hr>
+<button class="btn btnG" onclick="toggleReg()">إنشاء حساب جديد</button>
+</div>
+<div id="reg" class="card hidden">
+<input id="rN" placeholder="الاسم الكامل">
+<input id="rE" placeholder="البريد أو الهاتف">
+<input id="rP" type="password" placeholder="كلمة السر">
+<input id="rC" placeholder="المدينة">
+<button class="btn btnG" onclick="doRegister()">إنشاء الحساب</button>
+<p id="rM" style="color:red;text-align:center"></p>
+</div>
 </div>
 
 <!-- APP -->
 <div id="app" class="hidden">
 <div class="top"><b>MAAKLY</b><div style="display:flex;gap:6px"><div class="ic">🔍</div><div class="ic" onclick="showTab('msgs')">💬</div><div class="ic">🔔</div></div></div>
 
-<div class="tabs"><div id="tHome" class="on" onclick="showTab('home')">🏠 الرئيسية</div><div id="tReels" onclick="showTab('reels')">🎬 ريلز</div><div id="tPages" onclick="showTab('pages')">📄 صفحات</div><div id="tMsgs" onclick="showTab('msgs')">💬 رسائل</div><div id="tProf" onclick="showTab('prof')">👤 بروفايل</div></div>
+<div class="tabs">
+<div id="tHome" class="on" onclick="showTab('home')">🏠 الرئيسية</div>
+<div id="tReels" onclick="showTab('reels')">🎬 ريلز</div>
+<div id="tPages" onclick="showTab('pages')">📄 صفحات</div>
+<div id="tMsgs" onclick="showTab('msgs')">💬 رسائل</div>
+<div id="tProf" onclick="showTab('prof')">👤 بروفايل</div>
+</div>
 
-<!-- HOME -->
 <div id="sHome">
-<div class="card"><div class="row"><div class="av" id="myAv">O</div><input id="postTxt" placeholder="بماذا تفكر؟" onclick="openPub('post')"></div><hr><div style="display:flex;gap:6px;margin-top:8px"><button class="btn btnGray" onclick="openPub('post')">📝 نشر</button><button class="btn btnGray" onclick="openPub('photo')">🖼️ صورة</button><button class="btn btnGray" onclick="openPub('video')">🎬 فيديو</button><button class="btn" onclick="openPub('reel')">🎞️ ريلز</button></div></div>
-<div class="card"><b>ستوري</b><div style="display:flex;gap:8px;overflow:auto;margin-top:8px"><div class="story" style="background:#1877f2"><span>+ ستوري</span><span>ستوري ديالك</span></div><div class="story" style="background:#ff5e3a"><span>⚽</span><span>المغرب ربح</span></div><div class="story" style="background:#00c6ff"><span>😂</span><span>ضحك</span></div><div class="story" style="background:#11998e"><span>🍳</span><span>شهيوات</span></div></div></div>
+<div class="card">
+<div class="row"><div class="av" id="myAv">O</div><input placeholder="بماذا تفكر؟" onclick="openPub('post')"></div>
+<hr>
+<div style="display:flex;gap:6px;margin-top:8px">
+<button class="btn btnGray" onclick="openPub('post')">📝 نشر</button>
+<button class="btn btnGray" onclick="openPub('photo')">🖼️ صورة</button>
+<button class="btn btnGray" onclick="openPub('video')">🎬 فيديو</button>
+<button class="btn" onclick="openPub('reel')">🎞️ ريلز</button>
+</div>
+</div>
+<div class="card"><b>ستوري</b><div style="display:flex;gap:8px;overflow:auto;margin-top:8px">
+<div class="story" style="background:#1877f2"><span>+ ستوري</span><span>ستوري ديالك</span></div>
+<div class="story" style="background:#ff5e3a"><span>⚽</span><span>المغرب ربح</span></div>
+<div class="story" style="background:#00c6ff"><span>😂</span><span>ضحك</span></div>
+<div class="story" style="background:#11998e"><span>🍳</span><span>شهيوات</span></div>
+</div></div>
 <div id="feed"></div>
 </div>
 
-<!-- REELS -->
-<div id="sReels" class="hidden"><div style="padding:0 10px"><button class="btn" onclick="openPub('reel')">+ نشر ريلز من التيليفون 📱</button></div><div id="reelsBox"></div></div>
+<div id="sReels" class="hidden">
+<div style="padding:0 10px"><button class="btn" onclick="openPub('reel')">+ نشر ريلز من التيليفون 📱</button></div>
+<div id="reelsBox"></div>
+</div>
 
-<!-- PAGES -->
 <div id="sPages" class="hidden">
 <div class="card"><div style="height:90px;background:#1877f2;border-radius:8px;color:#fff;padding:10px;font-weight:900">⚽ أخبار الرياضة</div><div class="row" style="margin-top:8px"><div class="av">⚽</div><div><b>أخبار الرياضة - المغرب</b><br><small>1.2M متابع ✓</small></div></div><button class="btn" style="margin-top:8px" onclick="this.innerText='تمت المتابعة ✓'">+ متابعة</button></div>
 <div class="card"><div style="height:90px;background:#ff5e3a;border-radius:8px;color:#fff;padding:10px;font-weight:900">😂 الضحك معاك</div><div class="row" style="margin-top:8px"><div class="av">😂</div><div><b>الضحك معاك</b><br><small>890K متابع ✓</small></div></div><button class="btn" style="margin-top:8px" onclick="this.innerText='تمت المتابعة ✓'">+ متابعة</button></div>
+<div class="card"><div style="height:90px;background:#11998e;border-radius:8px;color:#fff;padding:10px;font-weight:900">🍳 شهيوات مغربية</div><div class="row" style="margin-top:8px"><div class="av">🍳</div><div><b>شهيوات مغربية</b><br><small>650K متابع ✓</small></div></div><button class="btn" style="margin-top:8px" onclick="this.innerText='تمت المتابعة ✓'">+ متابعة</button></div>
 </div>
 
-<!-- MSGS بحال Messenger -->
 <div id="sMsgs" class="hidden">
 <div class="card"><h3>Chats 💬</h3><input placeholder="بحث في Messenger"></div>
 <div id="chatList"></div>
-<div id="chatOpen" class="card hidden"><div class="row"><div class="av" id="chatAv">S</div><div><b id="chatName">Salma</b><br><small style="color:green">نشط الآن 🟢</small></div><button class="btn btnGray" style="width:auto" onclick="document.getElementById('chatOpen').classList.add('hidden')">رجوع</button></div><div id="chatMsgs" style="margin:10px 0"></div><div class="row"><input id="msgInp" placeholder="Aa"><button class="btn" style="width:60px" onclick="sendMsg()">➤</button></div></div>
+<div id="chatOpen" class="card hidden">
+<div class="row"><div class="av" id="chatAv">S</div><div><b id="chatName">Salma</b><br><small style="color:green">نشط الآن 🟢</small></div><button class="btn btnGray" style="width:auto" onclick="document.getElementById('chatOpen').classList.add('hidden')">رجوع</button></div>
+<div id="chatMsgs" style="margin:10px 0"></div>
+<div class="row"><input id="msgInp" placeholder="Aa"><button class="btn" style="width:60px" onclick="sendMsg()">➤</button></div>
+</div>
 </div>
 
-<!-- PROFILE -->
 <div id="sProf" class="hidden">
 <div style="height:150px;background:linear-gradient(90deg,#1877f2,#7b2ff7)"></div>
 <div style="text-align:center;margin-top:-45px"><div class="av" id="bigAv" style="width:90px;height:90px;font-size:32px;margin:auto;border:4px solid #fff">O</div><h2 id="pName">Oussama</h2><p id="pCity">Kenitra • ديما معاك ❤️</p></div>
-<div class="card"><div style="display:flex;justify-content:space-around;text-align:center"><div><b id="pCount">0</b><br><small>منشور</small></div><div><b>1.2K</b><br><small>صديق</small></div><div><b>3.4K</b><br><small>متابع</small></div></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn" onclick="openPub('post')">+ نشر</button><button class="btn btnGray" onclick="logout()">خروج</button></div></div>
+<div class="card"><div style="display:flex;justify-content:space-around;text-align:center"><div><b id="pCount">0</b><br><small>منشور</small></div><div><b>1.2K</b><br><small>صديق</small></div><div><b>3.4K</b><br><small>متابع</small></div></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn" onclick="openPub('post')">+ نشر</button><button class="btn btnGray" onclick="doLogout()">خروج</button></div></div>
 <div class="card"><b>منشوراتي</b><div id="myPosts"></div></div>
 </div>
-</div>
 
-<!-- SHEET النشر -->
+<!-- نشر -->
 <div id="pubSheet" class="sheet hidden"><div>
 <h3 id="pubTitle">نشر منشور</h3><p style="color:#65676b;font-size:13px">هز تصويرة أو فيديو من التيليفون ديالك 📱</p>
 <textarea id="pubTxt" placeholder="بماذا تفكر؟ شنو بغيتي تشارك؟"></textarea>
-<!-- هز من التيليفون -->
-<label style="display:block;background:#f0f2f5;padding:14px;border-radius:10px;text-align:center;font-weight:800;cursor:pointer">📁 هز صورة / فيديو من التيليفون<input id="fileInp" type="file" accept="image/*,video/*" style="display:none" onchange="previewFile(this)"></label>
+<label style="display:block;background:#f0f2f5;padding:14px;border-radius:10px;text-align:center;font-weight:800;cursor:pointer">📁 هز صورة / فيديو من التيليفون<input id="fileInp" type="file" accept="image/*,video/*" style="display:none"></label>
 <div id="preview"></div>
 <input id="pubMedia" placeholder="أو حط لينك صورة (اختياري)">
 <button class="btn" onclick="doPublish()">نشر الآن 🚀</button>
 <button class="btn btnGray" onclick="closePub()">إلغاء</button>
 </div></div>
+</div>
 
-<div class="nav"><div class="on" onclick="showTab('home')"><span>🏠</span>الرئيسية</div><div onclick="showTab('reels')"><span>🎬</span>ريلز</div><div onclick="showTab('pages')"><span>📄</span>صفحات</div><div onclick="showTab('msgs')"><span>💬</span>رسائل</div><div onclick="showTab('prof')"><span>👤</span>بروفايل</div></div>
+<div id="bottomNav" class="nav hidden">
+<div class="on" onclick="showTab('home')"><span>🏠</span>الرئيسية</div>
+<div onclick="showTab('reels')"><span>🎬</span>ريلز</div>
+<div onclick="showTab('pages')"><span>📄</span>صفحات</div>
+<div onclick="showTab('msgs')"><span>💬</span>رسائل</div>
+<div onclick="showTab('prof')"><span>👤</span>بروفايل</div>
+</div>
 
 <script>
-let users=JSON.parse(localStorage.getItem('mk_users')||'{}');
-let posts=JSON.parse(localStorage.getItem('mk_posts')||'[{"name":"MAAKLY","text":"مرحبا بيكم فـ MAAKLY - ديما معاك ❤️","likes":128,"img":"https://picsum.photos/600/320?10","type":"post"},{"name":"أخبار الرياضة","text":"المغرب ربح اليوم ⚽🇲🇦","likes":342,"img":"https://picsum.photos/600/320?11","type":"post"}]');
-let reels=JSON.parse(localStorage.getItem('mk_reels')||'[{"name":"MAAKLY","text":"كوميديا مغربية 😂","likes":12000,"img":"https://picsum.photos/400/600?20"},{"name":"أخبار الرياضة","text":"أهداف اليوم ⚽","likes":8900,"img":"https://picsum.photos/400/600?21"}]');
-let chats=[{name:"Salma",last:"صافي واخا، نتلاقاو غدا؟",msgs:[{t:"سلام، كيداير؟",me:0},{t:"الحمد لله، وانت؟",me:1},{t:"صافي واخا، نتلاقاو غدا؟",me:0}]},{name:"Youssef",last:"شفت الريلز الجديد؟",msgs:[{t:"شفت الريلز الجديد؟",me:0}]},{name:"Imane",last:"ضحكتيني 😂",msgs:[{t:"ضحكتيني 😂",me:0}]}];
-let cur=null, pubType='post', fileURL='', curChat=0;
+function el(id){return document.getElementById(id);}
+var users = {};
+var posts = [];
+var reels = [];
+var chats = [];
+var cur = null;
+var pubType = 'post';
+var fileURL = '';
+var curChat = 0;
+try{users = JSON.parse(localStorage.getItem('mk_users')||'{}');}catch(e){users={};}
+try{posts = JSON.parse(localStorage.getItem('mk_posts')||'[]');}catch(e){posts=[];}
+try{reels = JSON.parse(localStorage.getItem('mk_reels')||'[]');}catch(e){reels=[];}
+if(posts.length===0){posts=[{name:"MAAKLY",text:"مرحبا بيكم فـ MAAKLY - ديما معاك ❤️",likes:128,img:"https://picsum.photos/600/320?10",type:"post"},{name:"أخبار الرياضة",text:"المغرب ربح اليوم ⚽🇲🇦",likes:342,img:"https://picsum.photos/600/320?11",type:"post"}];}
+if(reels.length===0){reels=[{name:"MAAKLY",text:"كوميديا مغربية 😂",likes:12000,img:"https://picsum.photos/400/600?20"},{name:"أخبار الرياضة",text:"أهداف اليوم ⚽",likes:8900,img:"https://picsum.photos/400/600?21"}];}
+chats=[{name:"Salma",last:"صافي واخا، نتلاقاو غدا؟",msgs:[{t:"سلام، كيداير؟",me:0},{t:"الحمد لله، وانت؟",me:1}]},{name:"Youssef",last:"شفت الريلز الجديد؟",msgs:[{t:"شفت الريلز الجديد؟",me:0}]},{name:"Imane",last:"ضحكتيني 😂",msgs:[{t:"ضحكتيني 😂",me:0}]}];
 function save(){localStorage.setItem('mk_users',JSON.stringify(users));localStorage.setItem('mk_posts',JSON.stringify(posts));localStorage.setItem('mk_reels',JSON.stringify(reels));}
-function register(){let n=rN.value.trim(),e=rE.value.trim(),p=rP.value,c=rC.value.trim()||'المغرب';if(!n||!e||!p){rM.innerText='عمر كولشي';return}if(users[e]){rM.innerText='هاد الحساب كاين';return}users[e]={name:n,pass:p,city:c};save();rM.style.color='green';rM.innerText='تم! دخل دابا';}
-function login(){let e=lE.value.trim(),p=lP.value;if(!users[e]){lM.innerText='هاد الحساب ما كاينش، دير إنشاء حساب';return}if(users[e].pass!==p){lM.innerText='كلمة السر غالطة';return}cur=e;localStorage.setItem('mk_cur',e);openApp();}
-function openApp(){login.classList.add('hidden');app.classList.remove('hidden');let u=users[cur];myAv.innerText=u.name[0];bigAv.innerText=u.name[0];pName.innerText=u.name;pCity.innerText=u.city+' • ديما معاك ❤️';render();}
-function render(){feed.innerHTML=posts.map((p,i)=>'<div class="card"><div class="row"><div class="av">'+p.name[0]+'</div><div><b>'+p.name+'</b><br><small style="color:#65676b">الآن • 🌍</small></div></div><p style="margin:10px 0">'+p.text+'</p>'+(p.img?((p.type=='video')?'<video src="'+p.img+'" controls></video>':'<img src="'+p.img+'">'):'')+'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btnGray" onclick="likePost('+i+')">❤️ '+p.likes+'</button><button class="btn btnGray">💬 تعليق</button><button class="btn btnGray">↗️ مشاركة</button></div></div>').join('');
-reelsBox.innerHTML=reels.map((r,i)=>'<div class="card"><div class="reel" style="background:url('+r.img+') center/cover"><div style="display:flex;justify-content:space-between"><b>🎬 ريلز MAAKLY</b><span>•••</span></div><div><b>'+r.text+'</b><p>@'+r.name+' • متابعة</p></div><div class="acts"><b>❤️</b><small style="color:#fff">'+r.likes+'</small><b>💬</b><b>↗️</b></div></div></div>').join('');
-let my=posts.filter(p=>p.name===users[cur].name);pCount.innerText=my.length;myPosts.innerHTML=my.length?my.map(p=>'<p style="padding:10px;background:#f0f2f5;border-radius:8px;margin:6px 0">'+p.text+' ❤️ '+p.likes+'</p>').join(''):'<p style="color:#888">ما عندك حتى منشور</p>';
-chatList.innerHTML=chats.map((c,i)=>'<div class="card" onclick="openChat('+i+')"><div class="row"><div class="av">'+c.name[0]+'</div><div><b>'+c.name+'</b><br><small style="color:#65676b">'+c.last+'</small></div><span style="color:#1877f2">●</span></div></div>').join('');}
-function likePost(i){posts[i].likes++;save();render();}
-function showTab(t){['Home','Reels','Pages','Msgs','Prof'].forEach(x=>{document.getElementById('s'+x).classList.add('hidden');document.getElementById('t'+x).classList.remove('on')});let m={home:'Home',reels:'Reels',pages:'Pages',msgs:'Msgs',prof:'Prof'}[t];document.getElementById('s'+m).classList.remove('hidden');document.getElementById('t'+m).classList.add('on');window.scrollTo(0,0);document.querySelectorAll('.nav div').forEach((d,i)=>d.classList.toggle('on',['home','reels','pages','msgs','prof'][i]==t));}
-function openPub(type){pubType=type;pubTitle.innerText={post:'نشر منشور',photo:'نشر صورة',video:'نشر فيديو',reel:'نشر ريلز'}[type];pubTxt.value='';pubMedia.value='';preview.innerHTML='';fileURL='';pubSheet.classList.remove('hidden');}
-function closePub(){pubSheet.classList.add('hidden');}
-function previewFile(inp){let f=inp.files[0];if(!f)return;fileURL=URL.createObjectURL(f);if(f.type.startsWith('video'))preview.innerHTML='<video src="'+fileURL+'" controls></video><p style="color:green">✅ فيديو من التيليفون ديالك واجد</p>';else preview.innerHTML='<img src="'+fileURL+'"><p style="color:green">✅ تصويرة من التيليفون ديالك واجدة</p>';}
-function doPublish(){let t=pubTxt.value.trim()||'منشور جديد';let u=users[cur];let img=fileURL||pubMedia.value.trim();if(pubType=='reel'){reels.unshift({name:u.name,text:t,likes:0,img:img||'https://picsum.photos/400/600?'+Math.floor(Math.random()*100)});save();closePub();showTab('reels');alert('تم نشر الريلز بنجاح 🎉');}else{posts.unshift({name:u.name,text:t,likes:0,img:img,type:pubType=='video'?'video':'post'});save();closePub();showTab('home');alert('تم النشر بنجاح 🎉');}render();}
-function openChat(i){curChat=i;chatOpen.classList.remove('hidden');chatName.innerText=chats[i].name;chatAv.innerText=chats[i].name[0];showMsgs();}
-function showMsgs(){chatMsgs.innerHTML=chats[curChat].msgs.map(m=>'<div class="chatB '+(m.me?'me':'other')+'">'+m.t+'</div>').join('');}
-function sendMsg(){let v=msgInp.value.trim();if(!v)return;chats[curChat].msgs.push({t:v,me:1});chats[curChat].last=v;msgInp.value='';showMsgs();render();}
-function logout(){localStorage.removeItem('mk_cur');location.reload();}
-let saved=localStorage.getItem('mk_cur');if(saved&&users[saved]){cur=saved;openApp();}
+function toggleReg(){el('reg').classList.toggle('hidden');}
+function doRegister(){
+var n=el('rN').value.trim(), e=el('rE').value.trim(), p=el('rP').value, c=el('rC').value.trim()||'المغرب';
+if(!n||!e||!p){el('rM').innerText='عمر كولشي';return;}
+if(users[e]){el('rM').innerText='هاد الحساب كاين من قبل';return;}
+users[e]={name:n,pass:p,city:c}; save();
+el('rM').style.color='green'; el('rM').innerText='تم! دخل دابا بالحساب ديالك';
+}
+function doLogin(){
+var e=el('lE').value.trim(), p=el('lP').value;
+if(!users[e]){el('lM').innerText='هاد الحساب ما كاينش، دير إنشاء حساب جديد';return;}
+if(users[e].pass!==p){el('lM').innerText='كلمة السر غالطة';return;}
+cur=e; localStorage.setItem('mk_cur',e); openApp();
+}
+function openApp(){
+el('login').classList.add('hidden');
+el('app').classList.remove('hidden');
+el('bottomNav').classList.remove('hidden');
+el('pubSheet').classList.add('hidden');
+var u=users[cur];
+el('myAv').innerText=u.name.charAt(0);
+el('bigAv').innerText=u.name.charAt(0);
+el('pName').innerText=u.name;
+el('pCity').innerText=u.city+' • ديما معاك ❤️';
+render();
+}
+function render(){
+var feedHtml='';
+for(var i=0;i<posts.length;i++){
+var p=posts[i];
+var media='';
+if(p.img){ if(p.type==='video'){media='<video src="'+p.img+'" controls></video>';} else {media='<img src="'+p.img+'">';} }
+feedHtml+='<div class="card"><div class="row"><div class="av">'+p.name.charAt(0)+'</div><div><b>'+p.name+'</b><br><small style="color:#65676b">الآن • 🌍</small></div></div><p style="margin:10px 0">'+p.text+'</p>'+media+'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btnGray" onclick="likePost('+i+')">❤️ '+p.likes+'</button><button class="btn btnGray">💬 تعليق</button><button class="btn btnGray">↗️ مشاركة</button></div></div>';
+}
+el('feed').innerHTML=feedHtml;
+var reelsHtml='';
+for(var j=0;j<reels.length;j++){
+var r=reels[j];
+reelsHtml+='<div class="card"><div class="reel" style="background-image:url('+r.img+')"><div style="display:flex;justify-content:space-between"><b>🎬 ريلز MAAKLY</b><span>•••</span></div><div><b>'+r.text+'</b><p>@'+r.name+'</p></div><div class="acts"><b>❤️</b><small style="color:#fff">'+r.likes+'</small><b>💬</b><b>↗️</b></div></div></div>';
+}
+el('reelsBox').innerHTML=reelsHtml;
+var my=[];
+for(var k=0;k<posts.length;k++){if(posts[k].name===users[cur].name){my.push(posts[k]);}}
+el('pCount').innerText=my.length;
+if(my.length===0){el('myPosts').innerHTML='<p style="color:#888">ما عندك حتى منشور</p>';}
+else{var mh=''; for(var m=0;m<my.length;m++){mh+='<p style="padding:10px;background:#f0f2f5;border-radius:8px;margin:6px 0">'+my[m].text+' ❤️ '+my[m].likes+'</p>';} el('myPosts').innerHTML=mh;}
+var ch='';
+for(var c=0;c<chats.length;c++){ch+='<div class="card" onclick="openChat('+c+')"><div class="row"><div class="av">'+chats[c].name.charAt(0)+'</div><div><b>'+chats[c].name+'</b><br><small style="color:#65676b">'+chats[c].last+'</small></div><span style="color:#1877f2">●</span></div></div>';}
+el('chatList').innerHTML=ch;
+}
+function likePost(i){posts[i].likes++; save(); render();}
+function showTab(t){
+if(!cur){return;}
+var map={home:'Home',reels:'Reels',pages:'Pages',msgs:'Msgs',prof:'Prof'};
+var keys=['Home','Reels','Pages','Msgs','Prof'];
+for(var i=0;i<keys.length;i++){el('s'+keys[i]).classList.add('hidden'); el('t'+keys[i]).classList.remove('on');}
+el('s'+map[t]).classList.remove('hidden');
+el('t'+map[t]).classList.add('on');
+window.scrollTo(0,0);
+var navs=document.querySelectorAll('#bottomNav div');
+var order=['home','reels','pages','msgs','prof'];
+for(var n=0;n<navs.length;n++){ if(order[n]===t){navs[n].classList.add('on');} else {navs[n].classList.remove('on');} }
+}
+function openPub(type){
+if(!cur){alert('دخل لحسابك عاد نشر');return;}
+pubType=type;
+var titles={post:'نشر منشور',photo:'نشر صورة',video:'نشر فيديو',reel:'نشر ريلز'};
+el('pubTitle').innerText=titles[type];
+el('pubTxt').value=''; el('pubMedia').value=''; el('preview').innerHTML=''; fileURL='';
+el('fileInp').value='';
+el('pubSheet').classList.remove('hidden');
+}
+function closePub(){el('pubSheet').classList.add('hidden');}
+el('fileInp').addEventListener('change', function(){
+var f=this.files[0]; if(!f){return;}
+fileURL=URL.createObjectURL(f);
+if(f.type.indexOf('video')===0){el('preview').innerHTML='<video src="'+fileURL+'" controls></video><p style="color:green">✅ فيديو من التيليفون ديالك واجد</p>';}
+else{el('preview').innerHTML='<img src="'+fileURL+'"><p style="color:green">✅ تصويرة من التيليفون ديالك واجدة</p>';}
+});
+function doPublish(){
+if(!cur){alert('دخل لحسابك عاد نشر');return;}
+var t=el('pubTxt').value.trim()||'منشور جديد';
+var u=users[cur];
+var img=fileURL||el('pubMedia').value.trim();
+if(pubType==='reel'){
+reels.unshift({name:u.name,text:t,likes:0,img:img||('https://picsum.photos/400/600?'+Math.floor(Math.random()*100))});
+save(); closePub(); showTab('reels');
+}else{
+posts.unshift({name:u.name,text:t,likes:0,img:img,type:(pubType==='video'?'video':'post')});
+save(); closePub(); showTab('home');
+}
+render();
+alert('تم النشر بنجاح 🎉');
+}
+function openChat(i){curChat=i; el('chatOpen').classList.remove('hidden'); el('chatName').innerText=chats[i].name; el('chatAv').innerText=chats[i].name.charAt(0); showMsgs();}
+function showMsgs(){var h=''; for(var i=0;i<chats[curChat].msgs.length;i++){var m=chats[curChat].msgs[i]; h+='<div class="chatB '+(m.me?'me':'other')+'">'+m.t+'</div>';} el('chatMsgs').innerHTML=h;}
+function sendMsg(){var v=el('msgInp').value.trim(); if(!v){return;} chats[curChat].msgs.push({t:v,me:1}); chats[curChat].last=v; el('msgInp').value=''; showMsgs(); render();}
+function doLogout(){localStorage.removeItem('mk_cur'); location.reload();}
+var saved=localStorage.getItem('mk_cur');
+if(saved && users[saved]){cur=saved; openApp();}
 </script>
 </body>
 </html>
