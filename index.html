@@ -5,50 +5,357 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MAAKLY - ديما معاك</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui;background:#f0f2f5;padding-bottom:75px}
-.top{background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px rgba(0,0,0,.1)}
-.top b{font-size:26px;color:#1877f2}
-.ic{width:38px;height:38px;background:#f0f2f5;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.card{background:#fff;margin:10px;border-radius:8px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:8px;font-size:15px;background:#f0f2f5;outline:none}
-textarea{min-height:70px;resize:none}
-.btn{width:100%;padding:12px;border:0;border-radius:8px;font-weight:900;color:#fff;background:#1877f2;cursor:pointer}
-.btnG{background:#42b72a}
-.btnGray{background:#e4e6eb;color:#111}
-.av{width:44px;height:44px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
-.row{display:flex;gap:10px;align-items:center}
-.tabs{display:flex;background:#fff;margin:10px;border-radius:8px;padding:5px;gap:5px}
-.tabs div{flex:1;text-align:center;padding:10px;border-radius:6px;font-weight:800;color:#65676b;cursor:pointer}
-.tabs div.on{background:#1877f2;color:#fff}
-.hidden{display:none!important}
-.story{width:110px;height:170px;border-radius:10px;color:#fff;padding:10px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;font-weight:800}
-.reel{background:#222;color:#fff;border-radius:10px;height:420px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background-size:cover!important;background-position:center!important}
-.reel .acts{position:absolute;left:10px;bottom:60px;text-align:center;display:flex;flex-direction:column;gap:8px}
-.reel .acts b{background:#fff;color:#111;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px;z-index:20}
-.nav div{flex:1;text-align:center;color:#65676b;font-size:12px;font-weight:700;cursor:pointer}
-.nav div.on{color:#1877f2}
-.nav span{display:block;font-size:22px}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:flex;align-items:flex-end}
-.sheet>div{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:16px;max-height:92vh;overflow:auto}
-.chatB{padding:10px 14px;border-radius:18px;max-width:80%;margin:6px 0}
-.me{background:#0084ff;color:#fff;margin-left:auto}
-.other{background:#e4e6eb}
-img,video{width:100%;border-radius:8px;margin-top:8px}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+body{
+font-family:system-ui;
+background:#f0f2f5;
+padding-bottom:90px;
+}
+.top{
+background:#fff;
+padding:10px 12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:10;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.top b{
+font-size:28px;
+color:#1877f2;
+text-shadow:0 2px 0 #cfe2ff;
+}
+.ic3d{
+width:44px;
+height:44px;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+cursor:pointer;
+background:linear-gradient(145deg,#ffffff,#e6e9ef);
+box-shadow:0 4px 0 #c9ced6,0 6px 12px rgba(0,0,0,.15);
+transition:.15s;
+}
+.ic3d:active{
+transform:translateY(3px);
+box-shadow:0 1px 0 #c9ced6;
+}
+.ic3d.blue{
+background:linear-gradient(145deg,#4a9cff,#1877f2);
+color:#fff;
+box-shadow:0 4px 0 #0f5dc2;
+}
+.ic3d.red{
+background:linear-gradient(145deg,#ff7a5c,#f02849);
+color:#fff;
+box-shadow:0 4px 0 #b81a33;
+}
+.ic3d.green{
+background:linear-gradient(145deg,#4ade80,#16a34a);
+color:#fff;
+box-shadow:0 4px 0 #0f7a36;
+}
+.card{
+background:#fff;
+margin:10px;
+border-radius:12px;
+padding:12px;
+box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+input,textarea,select{
+width:100%;
+padding:13px;
+margin:7px 0;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:15px;
+background:#f0f2f5;
+outline:none;
+}
+textarea{
+min-height:70px;
+resize:none;
+}
+.btn{
+width:100%;
+padding:12px;
+border:0;
+border-radius:10px;
+font-weight:900;
+color:#fff;
+background:linear-gradient(145deg,#4a9cff,#1877f2);
+box-shadow:0 4px 0 #0f5dc2;
+cursor:pointer;
+}
+.btn:active{
+transform:translateY(3px);
+box-shadow:0 1px 0 #0f5dc2;
+}
+.btnG{
+background:linear-gradient(145deg,#5fd35f,#42b72a);
+box-shadow:0 4px 0 #2a8a1a;
+}
+.btnGray{
+background:linear-gradient(145deg,#fff,#e4e6eb);
+color:#111;
+box-shadow:0 4px 0 #c9ced6;
+}
+.av{
+width:44px;
+height:44px;
+border-radius:50%;
+background:linear-gradient(145deg,#4a9cff,#1877f2);
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:900;
+flex-shrink:0;
+border:2px solid #fff;
+box-shadow:0 3px 8px rgba(24,119,242,.4);
+}
+.row{
+display:flex;
+gap:10px;
+align-items:center;
+}
+.tabs{
+display:flex;
+background:#fff;
+margin:10px;
+border-radius:14px;
+padding:6px;
+gap:6px;
+box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.tab3d{
+flex:1;
+text-align:center;
+padding:10px 4px;
+border-radius:12px;
+font-weight:800;
+color:#65676b;
+cursor:pointer;
+background:linear-gradient(145deg,#fff,#eef1f4);
+box-shadow:0 3px 0 #d0d5dc;
+font-size:13px;
+}
+.tab3d.on{
+background:linear-gradient(145deg,#4a9cff,#1877f2);
+color:#fff;
+box-shadow:0 3px 0 #0f5dc2;
+}
+.tab3d span{
+display:block;
+font-size:22px;
+}
+.hidden{
+display:none!important;
+}
+.story{
+width:110px;
+height:170px;
+border-radius:12px;
+color:#fff;
+padding:10px;
+flex-shrink:0;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+font-weight:800;
+box-shadow:0 5px 12px rgba(0,0,0,.2);
+}
+.reel{
+background:#222;
+color:#fff;
+border-radius:12px;
+height:420px;
+padding:14px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+position:relative;
+overflow:hidden;
+background-size:cover!important;
+background-position:center!important;
+}
+.reel .acts{
+position:absolute;
+left:10px;
+bottom:60px;
+text-align:center;
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+.reel .acts b{
+background:#fff;
+color:#111;
+width:48px;
+height:48px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+}
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#fff;
+display:flex;
+border-top:1px solid #eee;
+padding:8px 6px 10px;
+z-index:20;
+box-shadow:0 -3px 15px rgba(0,0,0,.08);
+}
+.nav div{
+flex:1;
+text-align:center;
+color:#65676b;
+font-size:11px;
+font-weight:800;
+cursor:pointer;
+padding:6px 2px;
+border-radius:12px;
+}
+.nav div.on{
+color:#1877f2;
+background:#e7f0ff;
+}
+.nav span{
+display:block;
+font-size:24px;
+}
+.sheet{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+z-index:99;
+display:flex;
+align-items:flex-end;
+}
+.sheet>div{
+background:#fff;
+width:100%;
+border-radius:20px 20px 0 0;
+padding:16px;
+max-height:92vh;
+overflow:auto;
+}
+.chatB{
+padding:10px 14px;
+border-radius:18px;
+max-width:80%;
+margin:6px 0;
+}
+.me{
+background:#0084ff;
+color:#fff;
+margin-left:auto;
+}
+.other{
+background:#e4e6eb;
+}
+img,video{
+width:100%;
+border-radius:10px;
+margin-top:8px;
+}
+.pageCover{
+height:110px;
+border-radius:12px;
+padding:10px;
+color:#fff;
+font-weight:900;
+display:flex;
+align-items:flex-end;
+}
+.pageLogo{
+width:72px;
+height:72px;
+border-radius:18px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:36px;
+margin-top:-36px;
+border:4px solid #fff;
+box-shadow:0 6px 14px rgba(0,0,0,.25);
+position:relative;
+z-index:2;
+}
+.badge{
+background:#1877f2;
+color:#fff;
+border-radius:50%;
+width:20px;
+height:20px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+font-size:12px;
+}
+.statBox{
+flex:1;
+background:#f0f2f5;
+border-radius:10px;
+padding:10px;
+text-align:center;
+}
+.statBox b{
+font-size:16px;
+display:block;
+}
+.chip{
+padding:8px 12px;
+border-radius:20px;
+background:#eef1f4;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+white-space:nowrap;
+}
+.chip.on{
+background:#1877f2;
+color:#fff;
+}
+.shopItem{
+flex:1;
+background:#f8f9fa;
+border-radius:10px;
+padding:8px;
+text-align:center;
+}
+.shopItem b{
+color:#1877f2;
+}
 </style>
 </head>
 <body>
-
-<!-- LOGIN -->
 <div id="login">
-<div style="text-align:center;padding:30px 10px"><h1 style="color:#1877f2;font-size:48px">MAAKLY</h1><p>ديما معاك ❤️</p></div>
+<div style="text-align:center;padding:30px 10px">
+<h1 style="color:#1877f2;font-size:52px">MAAKLY</h1>
+<p>ديما معاك ❤️</p>
+</div>
 <div class="card">
 <input id="lE" placeholder="البريد أو رقم الهاتف">
 <input id="lP" type="password" placeholder="كلمة السر">
 <button class="btn" onclick="doLogin()">تسجيل الدخول</button>
 <p id="lM" style="color:red;text-align:center"></p>
-<p style="text-align:center;color:#1877f2;margin:10px">نسيت كلمة السر؟</p><hr>
+<p style="text-align:center;color:#1877f2;margin:10px">نسيت كلمة السر؟</p>
+<hr>
 <button class="btn btnG" onclick="toggleReg()">إنشاء حساب جديد</button>
 </div>
 <div id="reg" class="card hidden">
@@ -60,22 +367,28 @@ img,video{width:100%;border-radius:8px;margin-top:8px}
 <p id="rM" style="color:red;text-align:center"></p>
 </div>
 </div>
-
-<!-- APP -->
 <div id="app" class="hidden">
-<div class="top"><b>MAAKLY</b><div style="display:flex;gap:6px"><div class="ic">🔍</div><div class="ic" onclick="showTab('msgs')">💬</div><div class="ic">🔔</div></div></div>
-
-<div class="tabs">
-<div id="tHome" class="on" onclick="showTab('home')">🏠 الرئيسية</div>
-<div id="tReels" onclick="showTab('reels')">🎬 ريلز</div>
-<div id="tPages" onclick="showTab('pages')">📄 صفحات</div>
-<div id="tMsgs" onclick="showTab('msgs')">💬 رسائل</div>
-<div id="tProf" onclick="showTab('prof')">👤 بروفايل</div>
+<div class="top">
+<b>MAAKLY</b>
+<div style="display:flex;gap:8px">
+<div class="ic3d">🔍</div>
+<div class="ic3d blue" onclick="showTab('msgs')">💬</div>
+<div class="ic3d red">🔔</div>
 </div>
-
+</div>
+<div class="tabs">
+<div id="tHome" class="tab3d on" onclick="showTab('home')"><span>🏠</span>الرئيسية</div>
+<div id="tReels" class="tab3d" onclick="showTab('reels')"><span>🎬</span>ريلز</div>
+<div id="tPages" class="tab3d" onclick="showTab('pages')"><span>📄</span>صفحات</div>
+<div id="tMsgs" class="tab3d" onclick="showTab('msgs')"><span>💬</span>رسائل</div>
+<div id="tProf" class="tab3d" onclick="showTab('prof')"><span>👤</span>بروفايل</div>
+</div>
 <div id="sHome">
 <div class="card">
-<div class="row"><div class="av" id="myAv">O</div><input placeholder="بماذا تفكر؟" onclick="openPub('post')"></div>
+<div class="row">
+<div class="av" id="myAv">O</div>
+<input placeholder="بماذا تفكر؟" onclick="openPub('post')">
+</div>
 <hr>
 <div style="display:flex;gap:6px;margin-top:8px">
 <button class="btn btnGray" onclick="openPub('post')">📝 نشر</button>
@@ -84,55 +397,81 @@ img,video{width:100%;border-radius:8px;margin-top:8px}
 <button class="btn" onclick="openPub('reel')">🎞️ ريلز</button>
 </div>
 </div>
-<div class="card"><b>ستوري</b><div style="display:flex;gap:8px;overflow:auto;margin-top:8px">
-<div class="story" style="background:#1877f2"><span>+ ستوري</span><span>ستوري ديالك</span></div>
-<div class="story" style="background:#ff5e3a"><span>⚽</span><span>المغرب ربح</span></div>
-<div class="story" style="background:#00c6ff"><span>😂</span><span>ضحك</span></div>
-<div class="story" style="background:#11998e"><span>🍳</span><span>شهيوات</span></div>
-</div></div>
+<div class="card">
+<b>ستوري</b>
+<div style="display:flex;gap:8px;overflow:auto;margin-top:8px">
+<div class="story" style="background:linear-gradient(180deg,#4a9cff,#1877f2)"><span>➕ ستوري</span><span>ستوري ديالك</span></div>
+<div class="story" style="background:linear-gradient(180deg,#ff7a5c,#f02849)"><span>⚽</span><span>المغرب ربح</span></div>
+<div class="story" style="background:linear-gradient(180deg,#00c6ff,#0072ff)"><span>😂</span><span>ضحك</span></div>
+<div class="story" style="background:linear-gradient(180deg,#11998e,#38ef7d)"><span>🍳</span><span>شهيوات</span></div>
+<div class="story" style="background:linear-gradient(180deg,#7b2ff7,#ff2e63)"><span>🎬</span><span>أفلام</span></div>
+</div>
+</div>
 <div id="feed"></div>
 </div>
-
 <div id="sReels" class="hidden">
-<div style="padding:0 10px"><button class="btn" onclick="openPub('reel')">+ نشر ريلز من التيليفون 📱</button></div>
+<div style="padding:0 10px">
+<button class="btn" onclick="openPub('reel')">+ نشر ريلز من التيليفون 📱</button>
+</div>
 <div id="reelsBox"></div>
 </div>
-
 <div id="sPages" class="hidden">
-<div class="card"><div style="height:90px;background:#1877f2;border-radius:8px;color:#fff;padding:10px;font-weight:900">⚽ أخبار الرياضة</div><div class="row" style="margin-top:8px"><div class="av">⚽</div><div><b>أخبار الرياضة - المغرب</b><br><small>1.2M متابع ✓</small></div></div><button class="btn" style="margin-top:8px" onclick="this.innerText='تمت المتابعة ✓'">+ متابعة</button></div>
-<div class="card"><div style="height:90px;background:#ff5e3a;border-radius:8px;color:#fff;padding:10px;font-weight:900">😂 الضحك معاك</div><div class="row" style="margin-top:8px"><div class="av">😂</div><div><b>الضحك معاك</b><br><small>890K متابع ✓</small></div></div><button class="btn" style="margin-top:8px" onclick="this.innerText='تمت المتابعة ✓'">+ متابعة</button></div>
-<div class="card"><div style="height:90px;background:#11998e;border-radius:8px;color:#fff;padding:10px;font-weight:900">🍳 شهيوات مغربية</div><div class="row" style="margin-top:8px"><div class="av">🍳</div><div><b>شهيوات مغربية</b><br><small>650K متابع ✓</small></div></div><button class="btn" style="margin-top:8px" onclick="this.innerText='تمت المتابعة ✓'">+ متابعة</button></div>
+<div class="card">
+<h3>📄 صفحات مقترحة</h3>
+<input id="searchPage" placeholder="🔍 قلب على صفحة..." oninput="renderPages()">
 </div>
-
+<div id="pagesList"></div>
+<div id="pageDetail" class="hidden"></div>
+</div>
 <div id="sMsgs" class="hidden">
-<div class="card"><h3>Chats 💬</h3><input placeholder="بحث في Messenger"></div>
+<div class="card">
+<h3>Chats 💬</h3>
+<input placeholder="بحث في Messenger">
+</div>
 <div id="chatList"></div>
 <div id="chatOpen" class="card hidden">
-<div class="row"><div class="av" id="chatAv">S</div><div><b id="chatName">Salma</b><br><small style="color:green">نشط الآن 🟢</small></div><button class="btn btnGray" style="width:auto" onclick="document.getElementById('chatOpen').classList.add('hidden')">رجوع</button></div>
+<div class="row">
+<div class="av" id="chatAv">S</div>
+<div><b id="chatName">Salma</b><br><small style="color:green">نشط الآن 🟢</small></div>
+<button class="btn btnGray" style="width:auto" onclick="document.getElementById('chatOpen').classList.add('hidden')">رجوع</button>
+</div>
 <div id="chatMsgs" style="margin:10px 0"></div>
 <div class="row"><input id="msgInp" placeholder="Aa"><button class="btn" style="width:60px" onclick="sendMsg()">➤</button></div>
 </div>
 </div>
-
 <div id="sProf" class="hidden">
 <div style="height:150px;background:linear-gradient(90deg,#1877f2,#7b2ff7)"></div>
-<div style="text-align:center;margin-top:-45px"><div class="av" id="bigAv" style="width:90px;height:90px;font-size:32px;margin:auto;border:4px solid #fff">O</div><h2 id="pName">Oussama</h2><p id="pCity">Kenitra • ديما معاك ❤️</p></div>
-<div class="card"><div style="display:flex;justify-content:space-around;text-align:center"><div><b id="pCount">0</b><br><small>منشور</small></div><div><b>1.2K</b><br><small>صديق</small></div><div><b>3.4K</b><br><small>متابع</small></div></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn" onclick="openPub('post')">+ نشر</button><button class="btn btnGray" onclick="doLogout()">خروج</button></div></div>
+<div style="text-align:center;margin-top:-45px">
+<div class="av" id="bigAv" style="width:90px;height:90px;font-size:32px;margin:auto;border:4px solid #fff">O</div>
+<h2 id="pName">Oussama</h2>
+<p id="pCity">Kenitra • ديما معاك ❤️</p>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-around;text-align:center">
+<div><b id="pCount">0</b><br><small>منشور</small></div>
+<div><b>1.2K</b><br><small>صديق</small></div>
+<div><b>3.4K</b><br><small>متابع</small></div>
+</div>
+<div style="display:flex;gap:6px;margin-top:10px">
+<button class="btn" onclick="openPub('post')">+ نشر</button>
+<button class="btn btnGray" onclick="doLogout()">خروج</button>
+</div>
+</div>
 <div class="card"><b>منشوراتي</b><div id="myPosts"></div></div>
 </div>
-
-<!-- نشر -->
-<div id="pubSheet" class="sheet hidden"><div>
-<h3 id="pubTitle">نشر منشور</h3><p style="color:#65676b;font-size:13px">هز تصويرة أو فيديو من التيليفون ديالك 📱</p>
-<textarea id="pubTxt" placeholder="بماذا تفكر؟ شنو بغيتي تشارك؟"></textarea>
+<div id="pubSheet" class="sheet hidden">
+<div>
+<h3 id="pubTitle">نشر منشور</h3>
+<p style="color:#65676b;font-size:13px">هز تصويرة أو فيديو من التيليفون ديالك 📱</p>
+<textarea id="pubTxt" placeholder="بماذا تفكر؟"></textarea>
 <label style="display:block;background:#f0f2f5;padding:14px;border-radius:10px;text-align:center;font-weight:800;cursor:pointer">📁 هز صورة / فيديو من التيليفون<input id="fileInp" type="file" accept="image/*,video/*" style="display:none"></label>
 <div id="preview"></div>
 <input id="pubMedia" placeholder="أو حط لينك صورة (اختياري)">
 <button class="btn" onclick="doPublish()">نشر الآن 🚀</button>
 <button class="btn btnGray" onclick="closePub()">إلغاء</button>
-</div></div>
 </div>
-
+</div>
+</div>
 <div id="bottomNav" class="nav hidden">
 <div class="on" onclick="showTab('home')"><span>🏠</span>الرئيسية</div>
 <div onclick="showTab('reels')"><span>🎬</span>ريلز</div>
@@ -140,37 +479,111 @@ img,video{width:100%;border-radius:8px;margin-top:8px}
 <div onclick="showTab('msgs')"><span>💬</span>رسائل</div>
 <div onclick="showTab('prof')"><span>👤</span>بروفايل</div>
 </div>
-
 <script>
-function el(id){return document.getElementById(id);}
-var users = {};
-var posts = [];
-var reels = [];
-var chats = [];
-var cur = null;
-var pubType = 'post';
-var fileURL = '';
-var curChat = 0;
-try{users = JSON.parse(localStorage.getItem('mk_users')||'{}');}catch(e){users={};}
-try{posts = JSON.parse(localStorage.getItem('mk_posts')||'[]');}catch(e){posts=[];}
-try{reels = JSON.parse(localStorage.getItem('mk_reels')||'[]');}catch(e){reels=[];}
-if(posts.length===0){posts=[{name:"MAAKLY",text:"مرحبا بيكم فـ MAAKLY - ديما معاك ❤️",likes:128,img:"https://picsum.photos/600/320?10",type:"post"},{name:"أخبار الرياضة",text:"المغرب ربح اليوم ⚽🇲🇦",likes:342,img:"https://picsum.photos/600/320?11",type:"post"}];}
-if(reels.length===0){reels=[{name:"MAAKLY",text:"كوميديا مغربية 😂",likes:12000,img:"https://picsum.photos/400/600?20"},{name:"أخبار الرياضة",text:"أهداف اليوم ⚽",likes:8900,img:"https://picsum.photos/400/600?21"}];}
-chats=[{name:"Salma",last:"صافي واخا، نتلاقاو غدا؟",msgs:[{t:"سلام، كيداير؟",me:0},{t:"الحمد لله، وانت؟",me:1}]},{name:"Youssef",last:"شفت الريلز الجديد؟",msgs:[{t:"شفت الريلز الجديد؟",me:0}]},{name:"Imane",last:"ضحكتيني 😂",msgs:[{t:"ضحكتيني 😂",me:0}]}];
-function save(){localStorage.setItem('mk_users',JSON.stringify(users));localStorage.setItem('mk_posts',JSON.stringify(posts));localStorage.setItem('mk_reels',JSON.stringify(reels));}
-function toggleReg(){el('reg').classList.toggle('hidden');}
+function el(id){
+return document.getElementById(id);
+}
+var users={};
+var posts=[];
+var reels=[];
+var cur=null;
+var pubType='post';
+var fileURL='';
+var curChat=0;
+var curPage=0;
+var pageTab='posts';
+var followed={};
+try{
+users=JSON.parse(localStorage.getItem('mk_users')||'{}');
+}catch(e){
+users={};
+}
+try{
+posts=JSON.parse(localStorage.getItem('mk_posts')||'[]');
+}catch(e){
+posts=[];
+}
+try{
+reels=JSON.parse(localStorage.getItem('mk_reels')||'[]');
+}catch(e){
+reels=[];
+}
+try{
+followed=JSON.parse(localStorage.getItem('mk_follow')||'{}');
+}catch(e){
+followed={};
+}
+if(posts.length===0){
+posts=[
+{name:"MAAKLY",text:"مرحبا بيكم فـ MAAKLY - ديما معاك ❤️",likes:128,img:"https://picsum.photos/600/320?10",type:"post"},
+{name:"أخبار الرياضة",text:"المغرب ربح اليوم ⚽🇲🇦",likes:342,img:"https://picsum.photos/600/320?11",type:"post"},
+{name:"شهيوات مغربية",text:"طاجين اليوم 🍲",likes:210,img:"https://picsum.photos/600/320?12",type:"post"},
+{name:"الضحك معاك",text:"سكيطش جديد 😂",likes:510,img:"https://picsum.photos/600/320?13",type:"post"}
+];
+}
+if(reels.length===0){
+reels=[
+{name:"MAAKLY",text:"كوميديا مغربية 😂",likes:12000,img:"https://picsum.photos/400/600?20"},
+{name:"أخبار الرياضة",text:"أهداف اليوم ⚽",likes:8900,img:"https://picsum.photos/400/600?21"},
+{name:"شهيوات",text:"كسكس الجمعة 🍲",likes:6700,img:"https://picsum.photos/400/600?22"}
+];
+}
+var pages=[
+{id:0,emoji:"⚽",name:"أخبار الرياضة - المغرب",cat:"رياضة • صفحة رسمية",followers:"1.2M",likes:"980K",rating:"4.9",color:"linear-gradient(90deg,#1877f2,#00c6ff)",desc:"كل أخبار المنتخب المغربي والبطولة.",city:"الدار البيضاء • المغرب",phone:"06 00 00 00 00",site:"www.sport-ma.com",posts:["المغرب ربح 3-0 ⚽🔥","تشكيلة اليوم","ملخص المباراة 🎬"],products:[{n:"تيشيرت المغرب",p:"299 درهم",e:"👕"},{n:"كاسكيطة",p:"99 درهم",e:"🧢"},{n:"كرة أصلية",p:"199 درهم",e:"⚽"}]},
+{id:1,emoji:"😂",name:"الضحك معاك",cat:"كوميديا • ترفيه",followers:"890K",likes:"760K",rating:"4.8",color:"linear-gradient(90deg,#ff7a5c,#f02849)",desc:"فيديوهات ضحك مغربية كل نهار.",city:"الرباط • المغرب",phone:"06 11 22 33 44",site:"www.dahk.com",posts:["سكيطش جديد 😂","مقلب فصحابي","تحدي الضحك"],products:[{n:"تيشيرت ضحك",p:"149 درهم",e:"👕"},{n:"كوب",p:"79 درهم",e:"☕"}]},
+{id:2,emoji:"🍳",name:"شهيوات مغربية",cat:"طبخ • وصفات",followers:"650K",likes:"620K",rating:"5.0",color:"linear-gradient(90deg,#11998e,#38ef7d)",desc:"ألذ الشهيوات المغربية.",city:"فاس • المغرب",phone:"06 55 44 33 22",site:"www.chiwat.ma",posts:["طاجين اليوم 🍲","كسكس الجمعة","حلوى العيد"],products:[{n:"كتاب وصفات",p:"120 درهم",e:"📖"},{n:"طاجين فخار",p:"180 درهم",e:"🍲"}]},
+{id:3,emoji:"🎬",name:"أفلام ومسلسلات",cat:"سينما • ترفيه",followers:"2.1M",likes:"1.8M",rating:"4.7",color:"linear-gradient(90deg,#7b2ff7,#ff2e63)",desc:"جديد الأفلام المغربية والعالمية.",city:"طنجة • المغرب",phone:"06 99 88 77 66",site:"www.films.ma",posts:["فيلم جديد 🎬","أفضل 10 أفلام","تريلر حصري"],products:[{n:"تذكرة سينما",p:"60 درهم",e:"🎟️"}]},
+{id:4,emoji:"🎵",name:"موسيقى مغربية",cat:"موسيقى",followers:"980K",likes:"870K",rating:"4.9",color:"linear-gradient(90deg,#f59e0b,#ef4444)",desc:"راي، شعبي، راب مغربي.",city:"كازا • المغرب",phone:"06 12 34 56 78",site:"www.music-ma.com",posts:["أغنية جديدة 🎵","كليب حصري","حفلة مباشرة"],products:[{n:"تيشيرت",p:"130 درهم",e:"👕"}]},
+{id:5,emoji:"👗",name:"موضة مغربية",cat:"موضة • تسوق",followers:"720K",likes:"690K",rating:"4.8",color:"linear-gradient(90deg,#ec4899,#8b5cf6)",desc:"قفطان، جلابة، موضة عصرية.",city:"مراكش • المغرب",phone:"06 22 33 44 55",site:"www.mode-ma.com",posts:["قفطان جديد 👗","تخفيضات","موديلات العيد"],products:[{n:"قفطان",p:"899 درهم",e:"👗"},{n:"جلابة",p:"499 درهم",e:"🧕"}]},
+{id:6,emoji:"💻",name:"تكنولوجيا",cat:"تقنية • أخبار",followers:"540K",likes:"510K",rating:"4.6",color:"linear-gradient(90deg,#0ea5e9,#6366f1)",desc:"جديد الهواتف والتطبيقات.",city:"الرباط • المغرب",phone:"06 33 44 55 66",site:"www.tech-ma.com",posts:["هاتف جديد 💻","مراجعة","نصائح"],products:[{n:"سماعات",p:"249 درهم",e:"🎧"}]},
+{id:7,emoji:"✈️",name:"سافر معانا",cat:"سياحة • سفر",followers:"1.5M",likes:"1.3M",rating:"4.9",color:"linear-gradient(90deg,#06b6d4,#3b82f6)",desc:"أجمل بلايص المغرب والعالم.",city:"أكادير • المغرب",phone:"06 44 55 66 77",site:"www.safar.com",posts:["شفشاون 💙","الصحراء","رحلة جديدة"],products:[{n:"رحلة شفشاون",p:"499 درهم",e:"✈️"}]}
+];
+var chats=[
+{name:"Salma",last:"صافي واخا، نتلاقاو غدا؟",msgs:[{t:"سلام، كيداير؟",me:0},{t:"الحمد لله، وانت؟",me:1}]},
+{name:"Youssef",last:"شفت الريلز الجديد؟",msgs:[{t:"شفت الريلز الجديد؟",me:0}]},
+{name:"Imane",last:"ضحكتيني 😂",msgs:[{t:"ضحكتيني 😂",me:0}]}
+];
+function save(){
+localStorage.setItem('mk_users',JSON.stringify(users));
+localStorage.setItem('mk_posts',JSON.stringify(posts));
+localStorage.setItem('mk_reels',JSON.stringify(reels));
+localStorage.setItem('mk_follow',JSON.stringify(followed));
+}
+function toggleReg(){
+el('reg').classList.toggle('hidden');
+}
 function doRegister(){
-var n=el('rN').value.trim(), e=el('rE').value.trim(), p=el('rP').value, c=el('rC').value.trim()||'المغرب';
-if(!n||!e||!p){el('rM').innerText='عمر كولشي';return;}
-if(users[e]){el('rM').innerText='هاد الحساب كاين من قبل';return;}
-users[e]={name:n,pass:p,city:c}; save();
-el('rM').style.color='green'; el('rM').innerText='تم! دخل دابا بالحساب ديالك';
+var n=el('rN').value.trim();
+var e=el('rE').value.trim();
+var p=el('rP').value;
+var c=el('rC').value.trim()||'المغرب';
+if(!n||!e||!p){
+el('rM').innerText='عمر كولشي';
+return;
+}
+if(users[e]){
+el('rM').innerText='هاد الحساب كاين من قبل';
+return;
+}
+users[e]={name:n,pass:p,city:c};
+save();
+el('rM').style.color='green';
+el('rM').innerText='تم! دخل دابا';
 }
 function doLogin(){
-var e=el('lE').value.trim(), p=el('lP').value;
-if(!users[e]){el('lM').innerText='هاد الحساب ما كاينش، دير إنشاء حساب جديد';return;}
-if(users[e].pass!==p){el('lM').innerText='كلمة السر غالطة';return;}
-cur=e; localStorage.setItem('mk_cur',e); openApp();
+var e=el('lE').value.trim();
+var p=el('lP').value;
+if(!users[e]){
+el('lM').innerText='هاد الحساب ما كاينش، دير إنشاء حساب';
+return;
+}
+if(users[e].pass!==p){
+el('lM').innerText='كلمة السر غالطة';
+return;
+}
+cur=e;
+localStorage.setItem('mk_cur',e);
+openApp();
 }
 function openApp(){
 el('login').classList.add('hidden');
@@ -185,79 +598,224 @@ el('pCity').innerText=u.city+' • ديما معاك ❤️';
 render();
 }
 function render(){
-var feedHtml='';
+var fh='';
 for(var i=0;i<posts.length;i++){
 var p=posts[i];
-var media='';
-if(p.img){ if(p.type==='video'){media='<video src="'+p.img+'" controls></video>';} else {media='<img src="'+p.img+'">';} }
-feedHtml+='<div class="card"><div class="row"><div class="av">'+p.name.charAt(0)+'</div><div><b>'+p.name+'</b><br><small style="color:#65676b">الآن • 🌍</small></div></div><p style="margin:10px 0">'+p.text+'</p>'+media+'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btnGray" onclick="likePost('+i+')">❤️ '+p.likes+'</button><button class="btn btnGray">💬 تعليق</button><button class="btn btnGray">↗️ مشاركة</button></div></div>';
+var m='';
+if(p.img){
+if(p.type==='video'){
+m='<video src="'+p.img+'" controls></video>';
+}else{
+m='<img src="'+p.img+'">';
 }
-el('feed').innerHTML=feedHtml;
-var reelsHtml='';
+}
+fh+='<div class="card"><div class="row"><div class="av">'+p.name.charAt(0)+'</div><div><b>'+p.name+'</b><br><small style="color:#65676b">الآن • 🌍</small></div></div><p style="margin:10px 0">'+p.text+'</p>'+m+'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btnGray" onclick="likePost('+i+')">❤️ '+p.likes+'</button><button class="btn btnGray">💬 تعليق</button><button class="btn btnGray">↗️ مشاركة</button></div></div>';
+}
+el('feed').innerHTML=fh;
+var rh='';
 for(var j=0;j<reels.length;j++){
 var r=reels[j];
-reelsHtml+='<div class="card"><div class="reel" style="background-image:url('+r.img+')"><div style="display:flex;justify-content:space-between"><b>🎬 ريلز MAAKLY</b><span>•••</span></div><div><b>'+r.text+'</b><p>@'+r.name+'</p></div><div class="acts"><b>❤️</b><small style="color:#fff">'+r.likes+'</small><b>💬</b><b>↗️</b></div></div></div>';
+rh+='<div class="card"><div class="reel" style="background-image:url('+r.img+')"><div style="display:flex;justify-content:space-between"><b>🎬 ريلز MAAKLY</b><span>•••</span></div><div><b>'+r.text+'</b><p>@'+r.name+'</p></div><div class="acts"><b>❤️</b><small style="color:#fff">'+r.likes+'</small><b>💬</b><b>↗️</b></div></div></div>';
 }
-el('reelsBox').innerHTML=reelsHtml;
+el('reelsBox').innerHTML=rh;
 var my=[];
-for(var k=0;k<posts.length;k++){if(posts[k].name===users[cur].name){my.push(posts[k]);}}
-el('pCount').innerText=my.length;
-if(my.length===0){el('myPosts').innerHTML='<p style="color:#888">ما عندك حتى منشور</p>';}
-else{var mh=''; for(var m=0;m<my.length;m++){mh+='<p style="padding:10px;background:#f0f2f5;border-radius:8px;margin:6px 0">'+my[m].text+' ❤️ '+my[m].likes+'</p>';} el('myPosts').innerHTML=mh;}
-var ch='';
-for(var c=0;c<chats.length;c++){ch+='<div class="card" onclick="openChat('+c+')"><div class="row"><div class="av">'+chats[c].name.charAt(0)+'</div><div><b>'+chats[c].name+'</b><br><small style="color:#65676b">'+chats[c].last+'</small></div><span style="color:#1877f2">●</span></div></div>';}
-el('chatList').innerHTML=ch;
+for(var k=0;k<posts.length;k++){
+if(posts[k].name===users[cur].name){
+my.push(posts[k]);
 }
-function likePost(i){posts[i].likes++; save(); render();}
+}
+el('pCount').innerText=my.length;
+if(my.length===0){
+el('myPosts').innerHTML='<p style="color:#888">ما عندك حتى منشور</p>';
+}else{
+var mh='';
+for(var m=0;m<my.length;m++){
+mh+='<p style="padding:10px;background:#f0f2f5;border-radius:8px;margin:6px 0">'+my[m].text+' ❤️ '+my[m].likes+'</p>';
+}
+el('myPosts').innerHTML=mh;
+}
+var ch='';
+for(var c=0;c<chats.length;c++){
+ch+='<div class="card" onclick="openChat('+c+')"><div class="row"><div class="av">'+chats[c].name.charAt(0)+'</div><div><b>'+chats[c].name+'</b><br><small style="color:#65676b">'+chats[c].last+'</small></div><span style="color:#1877f2">●</span></div></div>';
+}
+el('chatList').innerHTML=ch;
+renderPages();
+}
+function renderPages(){
+var q=(el('searchPage')?el('searchPage').value.toLowerCase():'');
+var h='';
+for(var i=0;i<pages.length;i++){
+var pg=pages[i];
+if(q && pg.name.toLowerCase().indexOf(q)===-1){
+continue;
+}
+var isF=followed[pg.id];
+h+='<div class="card" style="padding:0;overflow:hidden"><div class="pageCover" style="background:'+pg.color+'"><span style="background:rgba(0,0,0,.3);padding:6px 10px;border-radius:8px">'+pg.cat+'</span></div><div style="padding:0 12px 12px"><div class="pageLogo">'+pg.emoji+'</div><div><b style="font-size:18px">'+pg.name+' <span class="badge">✓</span></b><br><small style="color:#65676b">'+pg.followers+' متابع • '+pg.likes+' إعجاب • ⭐ '+pg.rating+'</small><p style="margin:6px 0;color:#333">'+pg.desc+'</p></div><div style="display:flex;gap:6px"><button class="btn" style="flex:2" onclick="toggleFollow('+pg.id+',this)">'+(isF?'✓ تمت المتابعة':'➕ متابعة')+'</button><button class="btn btnGray" onclick="showTab(\'msgs\')">💬 رسالة</button><button class="btn btnGray" onclick="openPage('+pg.id+')">👁️ عرض</button></div></div></div>';
+}
+el('pagesList').innerHTML=h||'<div class="card">ما كاين حتى صفحة</div>';
+}
+function openPage(id){
+curPage=id;
+pageTab='posts';
+el('pagesList').classList.add('hidden');
+el('pageDetail').classList.remove('hidden');
+showPageDetail();
+}
+function closePage(){
+el('pageDetail').classList.add('hidden');
+el('pagesList').classList.remove('hidden');
+}
+function setPageTab(t){
+pageTab=t;
+showPageDetail();
+}
+function toggleFollow(id,btn){
+if(followed[id]){
+delete followed[id];
+}else{
+followed[id]=true;
+}
+save();
+renderPages();
+if(el('pageDetail') && !el('pageDetail').classList.contains('hidden')){
+showPageDetail();
+}
+}
+function showPageDetail(){
+var pg=pages[curPage];
+var isF=followed[pg.id];
+var content='';
+if(pageTab==='posts'){
+content='<div class="card"><b>📝 منشورات الصفحة</b>'+pg.posts.map(function(p){return '<p style="padding:12px;background:#f0f2f5;border-radius:10px;margin:8px 0">📌 '+p+'</p>';}).join('')+'</div>';
+}
+if(pageTab==='about'){
+content='<div class="card"><b>ℹ️ حول</b><p style="margin:8px 0">'+pg.desc+'</p><p>📍 '+pg.city+'</p><p>📞 '+pg.phone+'</p><p>🌐 '+pg.site+'</p><p>⭐ التقييم: '+pg.rating+' / 5</p></div>';
+}
+if(pageTab==='shop'){
+content='<div class="card"><b>🛍️ المتجر</b><div style="display:flex;gap:8px;margin-top:8px">'+pg.products.map(function(pr){return '<div class="shopItem"><div style="font-size:32px">'+pr.e+'</div><b>'+pr.n+'</b><br><small>'+pr.p+'</small><br><button class="btn" style="padding:8px;margin-top:6px" onclick="alert(\'تمت الإضافة للسلة 🛒\')">شراء</button></div>';}).join('')+'</div></div>';
+}
+if(pageTab==='reviews'){
+content='<div class="card"><b>⭐ التقييمات - '+pg.rating+'</b><p style="margin:8px 0">⭐⭐⭐⭐⭐ صفحة واعرة بزاف!</p><p>⭐⭐⭐⭐⭐ أحسن صفحة فالمغرب</p><textarea placeholder="كتب رأيك..."></textarea><button class="btn" onclick="alert(\'شكرا على تقييمك ⭐\')">إرسال التقييم</button></div>';
+}
+if(pageTab==='stats'){
+content='<div class="card"><b>📊 إحصائيات الصفحة</b><div style="display:flex;gap:8px;margin-top:10px"><div class="statBox"><b>'+pg.followers+'</b><small>متابع</small></div><div class="statBox"><b>'+pg.likes+'</b><small>إعجاب</small></div><div class="statBox"><b>⭐ '+pg.rating+'</b><small>تقييم</small></div></div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn" onclick="alert(\'تم بدء الترويج 📢\')">📢 ترويج الصفحة</button><button class="btn btnGray" onclick="alert(\'تمت جدولة المنشور 📅\')">📅 جدولة</button></div></div>';
+}
+el('pageDetail').innerHTML='<div class="card" style="padding:0;overflow:hidden"><div class="pageCover" style="background:'+pg.color+';height:140px"><span style="background:rgba(0,0,0,.3);padding:6px 10px;border-radius:8px">'+pg.cat+'</span></div><div style="padding:0 12px 12px"><div class="pageLogo">'+pg.emoji+'</div><b style="font-size:20px">'+pg.name+' <span class="badge">✓</span></b><br><small style="color:#65676b">'+pg.followers+' متابع • '+pg.likes+' إعجاب • ⭐ '+pg.rating+'</small><p style="margin:6px 0">'+pg.desc+'</p><div style="display:flex;gap:6px"><button class="btn" style="flex:2" onclick="toggleFollow('+pg.id+',this)">'+(isF?'✓ تمت المتابعة':'➕ متابعة')+'</button><button class="btn btnGray" onclick="showTab(\'msgs\')">💬 رسالة</button><button class="btn btnGray" onclick="closePage()">↩ رجوع</button></div></div></div><div style="display:flex;gap:6px;overflow:auto;padding:0 10px"><div class="chip '+(pageTab==='posts'?'on':'')+'" onclick="setPageTab(\'posts\')">📝 منشورات</div><div class="chip '+(pageTab==='about'?'on':'')+'" onclick="setPageTab(\'about\')">ℹ️ حول</div><div class="chip '+(pageTab==='shop'?'on':'')+'" onclick="setPageTab(\'shop\')">🛍️ المتجر</div><div class="chip '+(pageTab==='reviews'?'on':'')+'" onclick="setPageTab(\'reviews\')">⭐ تقييمات</div><div class="chip '+(pageTab==='stats'?'on':'')+'" onclick="setPageTab(\'stats\')">📊 إحصائيات</div></div>'+content;
+}
+function likePost(i){
+posts[i].likes++;
+save();
+render();
+}
 function showTab(t){
-if(!cur){return;}
+if(!cur){
+return;
+}
 var map={home:'Home',reels:'Reels',pages:'Pages',msgs:'Msgs',prof:'Prof'};
 var keys=['Home','Reels','Pages','Msgs','Prof'];
-for(var i=0;i<keys.length;i++){el('s'+keys[i]).classList.add('hidden'); el('t'+keys[i]).classList.remove('on');}
+for(var i=0;i<keys.length;i++){
+el('s'+keys[i]).classList.add('hidden');
+el('t'+keys[i]).classList.remove('on');
+}
 el('s'+map[t]).classList.remove('hidden');
 el('t'+map[t]).classList.add('on');
 window.scrollTo(0,0);
 var navs=document.querySelectorAll('#bottomNav div');
 var order=['home','reels','pages','msgs','prof'];
-for(var n=0;n<navs.length;n++){ if(order[n]===t){navs[n].classList.add('on');} else {navs[n].classList.remove('on');} }
+for(var n=0;n<navs.length;n++){
+if(order[n]===t){
+navs[n].classList.add('on');
+}else{
+navs[n].classList.remove('on');
+}
+}
 }
 function openPub(type){
-if(!cur){alert('دخل لحسابك عاد نشر');return;}
+if(!cur){
+alert('دخل لحسابك عاد نشر');
+return;
+}
 pubType=type;
 var titles={post:'نشر منشور',photo:'نشر صورة',video:'نشر فيديو',reel:'نشر ريلز'};
 el('pubTitle').innerText=titles[type];
-el('pubTxt').value=''; el('pubMedia').value=''; el('preview').innerHTML=''; fileURL='';
+el('pubTxt').value='';
+el('pubMedia').value='';
+el('preview').innerHTML='';
+fileURL='';
 el('fileInp').value='';
 el('pubSheet').classList.remove('hidden');
 }
-function closePub(){el('pubSheet').classList.add('hidden');}
-el('fileInp').addEventListener('change', function(){
-var f=this.files[0]; if(!f){return;}
+function closePub(){
+el('pubSheet').classList.add('hidden');
+}
+el('fileInp').addEventListener('change',function(){
+var f=this.files[0];
+if(!f){
+return;
+}
 fileURL=URL.createObjectURL(f);
-if(f.type.indexOf('video')===0){el('preview').innerHTML='<video src="'+fileURL+'" controls></video><p style="color:green">✅ فيديو من التيليفون ديالك واجد</p>';}
-else{el('preview').innerHTML='<img src="'+fileURL+'"><p style="color:green">✅ تصويرة من التيليفون ديالك واجدة</p>';}
+if(f.type.indexOf('video')===0){
+el('preview').innerHTML='<video src="'+fileURL+'" controls></video><p style="color:green">✅ فيديو من التيليفون واجد</p>';
+}else{
+el('preview').innerHTML='<img src="'+fileURL+'"><p style="color:green">✅ تصويرة من التيليفون واجدة</p>';
+}
 });
 function doPublish(){
-if(!cur){alert('دخل لحسابك عاد نشر');return;}
+if(!cur){
+return;
+}
 var t=el('pubTxt').value.trim()||'منشور جديد';
 var u=users[cur];
 var img=fileURL||el('pubMedia').value.trim();
 if(pubType==='reel'){
 reels.unshift({name:u.name,text:t,likes:0,img:img||('https://picsum.photos/400/600?'+Math.floor(Math.random()*100))});
-save(); closePub(); showTab('reels');
+save();
+closePub();
+showTab('reels');
 }else{
 posts.unshift({name:u.name,text:t,likes:0,img:img,type:(pubType==='video'?'video':'post')});
-save(); closePub(); showTab('home');
+save();
+closePub();
+showTab('home');
 }
 render();
 alert('تم النشر بنجاح 🎉');
 }
-function openChat(i){curChat=i; el('chatOpen').classList.remove('hidden'); el('chatName').innerText=chats[i].name; el('chatAv').innerText=chats[i].name.charAt(0); showMsgs();}
-function showMsgs(){var h=''; for(var i=0;i<chats[curChat].msgs.length;i++){var m=chats[curChat].msgs[i]; h+='<div class="chatB '+(m.me?'me':'other')+'">'+m.t+'</div>';} el('chatMsgs').innerHTML=h;}
-function sendMsg(){var v=el('msgInp').value.trim(); if(!v){return;} chats[curChat].msgs.push({t:v,me:1}); chats[curChat].last=v; el('msgInp').value=''; showMsgs(); render();}
-function doLogout(){localStorage.removeItem('mk_cur'); location.reload();}
+function openChat(i){
+curChat=i;
+el('chatOpen').classList.remove('hidden');
+el('chatName').innerText=chats[i].name;
+el('chatAv').innerText=chats[i].name.charAt(0);
+showMsgs();
+}
+function showMsgs(){
+var h='';
+for(var i=0;i<chats[curChat].msgs.length;i++){
+var m=chats[curChat].msgs[i];
+h+='<div class="chatB '+(m.me?'me':'other')+'">'+m.t+'</div>';
+}
+el('chatMsgs').innerHTML=h;
+}
+function sendMsg(){
+var v=el('msgInp').value.trim();
+if(!v){
+return;
+}
+chats[curChat].msgs.push({t:v,me:1});
+chats[curChat].last=v;
+el('msgInp').value='';
+showMsgs();
+render();
+}
+function doLogout(){
+localStorage.removeItem('mk_cur');
+location.reload();
+}
 var saved=localStorage.getItem('mk_cur');
-if(saved && users[saved]){cur=saved; openApp();}
+if(saved && users[saved]){
+cur=saved;
+openApp();
+}
 </script>
 </body>
 </html>
