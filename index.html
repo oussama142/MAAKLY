@@ -2,175 +2,109 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAAKLY - ديما معاك</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
-body{background:#fff;color:#111}
-header{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;z-index:10}
-.logo{color:#1877F2;font-weight:900;font-size:24px}
-.hbtn{width:36px;height:36px;border-radius:50%;background:#f0f2f5;border:none;font-size:18px;cursor:pointer;position:relative}
-.badge{position:absolute;top:-4px;left:-4px;background:red;color:#fff;font-size:10px;padding:2px 5px;border-radius:10px}
-.composer{display:flex;gap:8px;padding:12px;align-items:center}
-.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(45deg,#1877F2,#a855f7);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
-.composer input{flex:1;background:#f0f2f5;border:none;padding:12px 16px;border-radius:30px;font-size:15px}
-.sec{padding:0 12px}
-.secHead{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px}
-.secHead b{font-size:18px}
-.secHead span{color:#1877F2;font-size:14px;cursor:pointer}
-.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
-.card{min-width:130px;height:190px;border-radius:14px;padding:10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-.card .pill{background:rgba(0,0,0,.5);font-size:11px;padding:3px 8px;border-radius:12px;width:fit-content}
-.card .name{font-weight:700;font-size:14px}
-.filters{display:flex;gap:8px;margin:10px 0}
-.filters button{padding:7px 16px;border-radius:20px;border:none;cursor:pointer}
-.filters .on{background:#1877F2;color:#fff} .filters button:not(.on){background:#f0f2f5}
-.story{min-width:130px;height:190px;border-radius:14px;padding:10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
-.post{border-top:1px solid #eee;padding:12px}
-.postHead{display:flex;gap:10px;align-items:center}
-.postHead b{font-size:15px} .postHead small{color:#888}
-.post p{margin:10px 0;font-size:15px;line-height:1.6}
-.postImg{width:100%;height:220px;border-radius:12px;background:linear-gradient(45deg,#ddd,#bbb);display:flex;align-items:center;justify-content:center;font-size:50px}
-.actions{display:flex;justify-content:space-around;padding-top:10px;border-top:1px solid #eee;margin-top:10px}
-.actions button{border:none;background:none;font-size:14px;cursor:pointer;padding:6px 12px;border-radius:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:8px 0 12px;z-index:20}
-nav button{border:none;background:none;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:#666}
-nav button.on{color:#1877F2}
-nav .ic{font-size:22px}
-.view{display:none;padding-bottom:80px} .view.on{display:block}
-.reel{height:calc(100vh - 140px);background:#000;color:#fff;position:relative;display:flex;align-items:center;justify-content:center;font-size:60px}
-.reelSide{position:absolute;left:12px;bottom:120px;display:flex;flex-direction:column;gap:14px;align-items:center}
-.rbtn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;font-size:20px;cursor:pointer}
-.rbtn small{display:block;font-size:11px;text-align:center;margin-top:2px}
-.reelInfo{position:absolute;right:12px;bottom:110px;left:70px}
-.reelInfo b{font-size:15px} .reelInfo p{font-size:13px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:75%}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
-.modal.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:16px;max-height:80vh;overflow:auto}
-.sheet input,.sheet textarea,.sheet select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:15px}
-.btn{width:100%;background:#1877F2;color:#fff;border:none;padding:13px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
-.btn2{width:100%;background:#f0f2f5;border:none;padding:12px;border-radius:12px;font-size:15px;cursor:pointer;margin-top:8px}
-.pageCard{margin:12px;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.15);border:1px solid #eee;background:#fff}
-.pageCard .cover{height:120px;background:linear-gradient(90deg,#1877F2,#a855f7,#ec4899);display:flex;align-items:center;justify-content:center;font-size:40px}
-.pageCard .body{padding:12px}
-.chatRow{display:flex;gap:10px;padding:12px;border-bottom:1px solid #f0f0f0;align-items:center;cursor:pointer}
-video{width:100%;border-radius:12px;background:#000}
-.g1{background:linear-gradient(180deg,#7c3aed,#ec4899)} .g2{background:linear-gradient(180deg,#06b6d4,#facc15)} .g3{background:linear-gradient(180deg,#92400e,#f97316)}
-.g4{background:linear-gradient(180deg,#ef4444,#f97316)} .g5{background:linear-gradient(180deg,#3b82f6,#06b6d4)}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f0f2f5}
+.top{background:linear-gradient(90deg,#1877f2,#8b3dff);color:#fff;padding:14px;text-align:center;font-size:24px;font-weight:bold}
+.box{background:#fff;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 8px #0001}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#1877f2;color:#fff;font-size:17px;font-weight:bold;margin-top:6px}
+button.green{background:#42b72a}
+.post{background:#fff;margin:12px;padding:14px;border-radius:14px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<header><div style="display:flex;gap:6px"><button class="hbtn" onclick="openMenu()">☰</button><button class="hbtn">📍</button><button class="hbtn">+</button><button class="hbtn">🔍</button><button class="hbtn">💬<span class="badge">9+</span></button></div><div class="logo">MAAKLY</div></header>
-<div id="v-home" class="view on">
-<div class="composer"><div class="avatar">😎</div><input id="postInput" placeholder="بم تفكر؟"><button class="hbtn">🖼️</button></div>
-<div style="padding:0 12px"><button class="btn" onclick="publishPost()">نشر المنشور</button><button class="btn2" onclick="openVideo()">📹 نشر فيديو حقيقي - افتح الكاميرا</button></div>
-<div class="sec"><div class="secHead"><b>🎬 ريلز Reels</b><span onclick="show('reels')">عرض الكل ›</span></div>
-<div class="row">
-<div class="card g1" onclick="show('reels')"><span class="pill">▶ ريلز</span><div><div class="name">🌸 Cici • 54</div></div></div>
-<div class="card g2" onclick="show('reels')"><span class="pill">▶ ريلز</span><div><div class="name">🌊 يوسف بنعمر</div></div></div>
-<div class="card g3" onclick="show('reels')"><span class="pill">▶ ريلز</span><div><div class="name">☕ سلمى العلوي</div></div></div>
+
+<div class="top">MAAKLY</div>
+
+<!-- الدخول -->
+<div id="loginBox" class="box">
+  <h2 style="text-align:center">تسجيل الدخول</h2>
+  <input id="email" placeholder="الإيميل">
+  <input id="password" type="password" placeholder="كلمة السر">
+  <button onclick="doLogin()">دخول</button>
+  <button class="green" onclick="showReg()">حساب جديد</button>
 </div>
-<div class="filters"><button class="on">الكل</button><button>⭐ المقربون</button><button onclick="show('dev')">🤖 لوحة المطور</button></div>
-<div class="row">
-<div class="story g5"><div class="avatar" style="background:#fff;color:#1877F2">+</div><div><b>إنشاء قصة</b></div></div>
-<div class="story g2"><div class="avatar">🌊</div><div><b>يوسف بنعمر</b></div></div>
-<div class="story g4"><div class="avatar">☕</div><div><b>سلمى العلوي</b></div></div>
+
+<!-- التسجيل -->
+<div id="regBox" class="box hidden">
+  <h2 style="text-align:center">حساب جديد</h2>
+  <input id="reg_name" placeholder="الاسم الكامل">
+  <input id="reg_email" placeholder="الإيميل">
+  <input id="reg_password" type="password" placeholder="كلمة السر">
+  <button class="green" onclick="doRegister()">تسجيل</button>
+  <button onclick="showLogin()">عندي حساب</button>
 </div>
+
+<!-- الرئيسية -->
+<div id="home" class="hidden">
+  <div class="box">
+    <h3 id="welcome"></h3>
+    <input id="postText" placeholder="بم تفكر؟">
+    <button onclick="addPost()">نشر</button>
+    <button onclick="logout()" style="background:#666">خروج</button>
+  </div>
+  <div id="feed"></div>
 </div>
-<div id="feed"></div>
-</div>
-<div id="v-reels" class="view">
-<div style="text-align:center;padding:10px"><b>لك</b> | متابعة | <span style="color:red">● LIVE</span></div>
-<div class="reel" id="reelBox" ondblclick="likeReel()"><span id="reelEmoji">🌸</span>
-<div class="reelSide">
-<div><div class="avatar" style="width:44px;height:44px">🌸</div><button class="rbtn" style="width:22px;height:22px;font-size:14px;background:#FE2C55;margin:-10px auto 0">+</button></div>
-<div><button class="rbtn" onclick="likeReel()">❤️</button><small id="reelLikes">17.6K</small></div>
-<div><button class="rbtn" onclick="openComments()">💬</button><small>48</small></div>
-<div><button class="rbtn">↗️</button><small>1.9K</small></div>
-<div><button class="rbtn">🔖</button><small>5.1K</small></div>
-</div>
-<div class="reelInfo"><b>@cici_maakly • متابعة</b><p id="reelCap">فيديو جديد 🔥 #maakly #morocco ... المزيد</p><p>🎵 موسيقى - ديما معاك • 💿</p></div>
-</div>
-<div style="display:flex;gap:8px;padding:10px"><button class="btn" onclick="nextReel()">⏭️ ريل التالي - سحب لفوق</button></div>
-</div>
-<div id="v-pages" class="view">
-<div class="sec"><h2 style="margin:12px 0">📄 الصفحات - 3D</h2><div class="filters"><button class="on">الكل</button><button>أعمال</button><button>فنان</button><button>علامة</button></div>
-<div class="pageCard"><div class="cover">☕</div><div class="body"><b>قهوة سلمى ✅</b><div><small>مقهى • 12.4K متابع</small></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="margin:0">متابعة</button><button class="btn2" style="margin:0">مراسلة</button></div><p style="margin-top:10px">⭐⭐⭐⭐⭐ 4.8 • أحسن قهوة في كازا</p><p>🛍️ المتجر: قهوة عربية - 45 درهم <button onclick="alert('تمت الإضافة للسلة')">+ إضافة</button></p></div></div>
-<div class="pageCard"><div class="cover">🎨</div><div class="body"><b>فن يوسف ✅</b><div><small>فنان • 31K متابع</small></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="margin:0">متابعة</button><button class="btn2" style="margin:0">مشاركة</button></div></div></div>
-<div style="padding:12px"><input id="pageName" placeholder="اسم الصفحة الجديدة"><button class="btn" onclick="createPage()">+ إنشاء صفحة</button><div id="myPages"></div></div>
-</div>
-</div>
-<div id="v-chats" class="view"><div class="sec"><h2 style="margin:12px 0">💬 الدردشات</h2><input placeholder="بحث..." style="width:100%;padding:12px;border-radius:20px;border:none;background:#f0f2f5">
-<div class="chatRow" onclick="openChat('Atika Khalid')"><div class="avatar">A</div><div><b>Atika Khalid</b><div><small>سلام، كيداير؟ • 2د</small></div></div></div>
-<div class="chatRow" onclick="openChat('Youssef')"><div class="avatar">Y</div><div><b>يوسف بنعمر</b><div><small>شفت الريل ديالك 🔥 • 10د</small></div></div></div>
-<div id="chatBox" style="padding:12px;display:none"><div id="chatMsgs"></div><div style="display:flex;gap:6px"><input id="chatInput" placeholder="كتب رسالة..." style="flex:1;padding:12px;border-radius:20px;border:1px solid #ddd"><button class="btn" style="width:70px;margin:0" onclick="sendChat()">إرسال</button></div></div>
-</div></div>
-<div id="v-notifs" class="view"><div class="sec"><h2 style="margin:12px 0">🔔 الإشعارات</h2><div id="notifs"></div></div></div>
-<div id="v-profile" class="view"><div class="sec"><div style="height:130px;background:linear-gradient(90deg,#1877F2,#a855f7);border-radius:16px"></div>
-<div style="text-align:center;margin-top:-30px"><div class="avatar" style="width:80px;height:80px;font-size:36px;margin:auto;border:4px solid #fff">😎</div><h2>SHADOW ANGEL ✅</h2><p>صانع محتوى رقمي • كازا، المغرب</p><p><b>12.4K</b> متابع • <b>340</b> منشور • <b>89K</b> إعجاب</p></div>
-<div style="display:flex;gap:8px"><button class="btn">تعديل البروفيل</button><button class="btn2" onclick="openVideo()">📹 بث مباشر</button></div>
-<div style="display:flex;gap:8px;margin-top:12px"><button class="filters on">الكل</button><button onclick="show('reels')">ريلز</button><button>الصور</button><button>المناسبات</button></div>
-<div id="profilePosts"></div></div></div>
-<div id="v-dev" class="view"><div class="sec"><h2 style="margin:12px 0">🛠️ لوحة المطور - تحكم كامل</h2>
-<div style="background:#fff;border:1px solid #eee;border-radius:16px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.1)"><b>🤖 الروبوتات: <span id="botCount">500</span> روبوت نشط 🟢</b><br><br>
-<label>عدد الروبوتات: <span id="botNum">500</span></label><input type="range" min="0" max="500" value="500" oninput="document.getElementById('botNum').innerText=this.value;document.getElementById('botCount').innerText=this.value"><br>
-<label><input type="checkbox" checked> منشورات تحفيزية</label><br><label><input type="checkbox" checked> آخر الأخبار</label><br><label><input type="checkbox" checked> تحديات يومية</label><br>
-<button class="btn" onclick="botNow()">🚀 نشر الآن - 5 بوسطات</button><button class="btn2" onclick="toggleBots()">⏸️ إيقاف الكل / تشغيل</button><button class="btn2" onclick="clearBots()">🗑️ حذف منشورات الروبوتات</button></div>
-<div style="display:flex;gap:8px;margin-top:12px"><div style="flex:1;background:#1877F2;color:#fff;padding:12px;border-radius:14px;text-align:center"><b id="statPosts">127</b><br>منشورات اليوم</div><div style="flex:1;background:#a855f7;color:#fff;padding:12px;border-radius:14px;text-align:center"><b>45K</b><br>تفاعلات</div><div style="flex:1;background:#ec4899;color:#fff;padding:12px;border-radius:14px;text-align:center"><b>1.2K</b><br>متابعين جداد</div></div>
-<p style="margin-top:12px"><b>جدول اليوم:</b><br>09:00 - تحفيز ✅ تم النشر<br>12:00 - أخبار ⏳ مجدول<br>18:00 - تحدي اليوم ⏳ مجدول</p>
-</div></div>
-<nav>
-<button class="on" onclick="show('home',this)"> <span class="ic">🏠</span> الرئيسية</button>
-<button onclick="show('reels',this)"> <span class="ic">🎬</span> الريلز</button>
-<button onclick="show('pages',this)"> <span class="ic">🏪</span> ماركت</button>
-<button onclick="show('chats',this)"> <span class="ic">💬</span> الدردشات</button>
-<button onclick="show('notifs',this)"> <span class="ic">🔔</span> إشعارات</button>
-<button onclick="show('profile',this)"> <span class="ic">😎</span> أنا</button>
-</nav>
-<div class="modal" id="m-video"><div class="sheet"><h3>📹 نشر فيديو حقيقي / بث مباشر</h3><video id="cam" autoplay muted playsinline></video><p><small>اضغط تشغيل الكاميرا واقبل الإذن</small></p><button class="btn" onclick="startCam()">🎥 تشغيل الكاميرا الحقيقية</button><button class="btn2" onclick="publishVideo()">✅ نشر الفيديو في الفيد</button><button class="btn2" onclick="closeModal('m-video')">إغلاق</button></div></div>
-<div class="modal" id="m-comments"><div class="sheet"><h3>💬 التعليقات</h3><div id="cList"><p>🔥 واعر بزاف!</p><p>❤️ ديما معاك</p></div><div style="display:flex;gap:6px"><input id="cInput" placeholder="كتب تعليق..."><button class="btn" style="width:80px" onclick="addComment()">إرسال</button></div><button class="btn2" onclick="closeModal('m-comments')">إغلاق</button></div></div>
-<div class="modal" id="m-menu"><div class="sheet"><h3>☰ القائمة</h3><button class="btn2" onclick="show('pages');closeModal('m-menu')">📄 الصفحات</button><button class="btn2" onclick="show('dev');closeModal('m-menu')">🛠️ لوحة المطور</button><button class="btn2" onclick="show('profile');closeModal('m-menu')">👤 بروفيلي</button><button class="btn2" onclick="show('chats');closeModal('m-menu')">💬 الدردشات</button><button class="btn2" onclick="alert('تم تسجيل الخروج')">🚪 تسجيل الخروج</button><button class="btn2" onclick="closeModal('m-menu')">إغلاق</button></div></div>
+
 <script>
-const API = "https://maakly-real.onrender.com";
-let posts = JSON.parse(localStorage.getItem('maakly_posts')||'[]');
-if(!posts.length){ posts=[
- {name:'سلمى العلوي',time:'1 س',text:'نهار جديد وطاقة جديدة 🔥 شكون غادي يبدا معايا التحدي اليوم؟',likes:125,comments:32,bot:false,emoji:'☕'},
- {name:'Bot Salma 12 🤖',time:'2 س',text:'💪 النجاح كيبدا بخطوة صغيرة اليوم. ما تستسلمش!',likes:89,comments:12,bot:true,emoji:'🤖'},
- {name:'يوسف بنعمر',time:'3 س',text:'📰 عاجل: المنتخب المغربي يستعد لمباراة قوية، توقعاتكم؟',likes:342,comments:56,bot:false,emoji:'🌊'},
-]; save(); }
-function save(){ localStorage.setItem('maakly_posts',JSON.stringify(posts)); }
-function renderFeed(){
-  document.getElementById('feed').innerHTML = posts.map((p,i)=>`
-  <div class="post"><div class="postHead"><div class="avatar">${p.emoji}</div><div><b>${p.name} ${p.bot?'🤖 روبوت':''}</b><div><small>${p.time} • 👥</small></div></div></div>
-  <p>${p.text}</p><div class="postImg">${p.emoji}</div>
-  <div class="actions"><button onclick="like(${i})">❤️ ${p.likes}</button><button onclick="openComments()">💬 ${p.comments}</button><button onclick="alert('تمت المشاركة')">↗️ مشاركة</button><button onclick="alert('تم الحفظ')">🔖 حفظ</button></div></div>`).join('');
-  document.getElementById('profilePosts').innerHTML = document.getElementById('feed').innerHTML;
-  document.getElementById('notifs').innerHTML = `<div class="post">❤️ <b>عزيز و 56 آخرين</b> بدأوا متابعتك • 7س</div><div class="post">💬 <b>سلمى</b> علقات على منشورك • 8س</div><div class="post">👥 <b>يوسف</b> بغا يكون صديقك <button onclick="alert('تم القبول')">تأكيد</button> <button>حذف</button></div>`;
+const API = 'https://maakly-server.onrender.com';
+
+function showReg(){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('regBox').classList.remove('hidden'); }
+function showLogin(){ document.getElementById('regBox').classList.add('hidden'); document.getElementById('loginBox').classList.remove('hidden'); }
+
+async function doRegister(){
+  const name = document.getElementById('reg_name').value;
+  const email = document.getElementById('reg_email').value;
+  const password = document.getElementById('reg_password').value;
+  const res = await fetch(API + '/api/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name,email,password})});
+  const d = await res.json();
+  if(!d.ok){ alert(d.msg); return; }
+  alert('تسجلتي! دابا دخول');
+  showLogin();
 }
-function like(i){ posts[i].likes++; save(); renderFeed(); }
-function publishPost(){ const v=document.getElementById('postInput').value; if(!v) return alert('كتب شي حاجة أولا');
-  posts.unshift({name:'SHADOW ANGEL',time:'الآن',text:v,likes:0,comments:0,bot:false,emoji:'😎'}); document.getElementById('postInput').value=''; save(); renderFeed(); alert('تم النشر ✅'); }
-function show(id,btn){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); document.getElementById('v-'+id).classList.add('on');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); window.scrollTo(0,0); }
-function openMenu(){ document.getElementById('m-menu').classList.add('open'); }
-function closeModal(id){ document.getElementById(id).classList.remove('open'); }
-function openComments(){ document.getElementById('m-comments').classList.add('open'); }
-function addComment(){ const v=document.getElementById('cInput').value; if(!v) return; document.getElementById('cList').innerHTML+='<p>'+v+'</p>'; document.getElementById('cInput').value=''; }
-let reelIdx=0; const reels=[{e:'🌸',c:'فيديو جديد 🔥 #maakly',l:'17.6K'},{e:'🌊',c:'موجة جديدة في البحر 🌊',l:'31K'},{e:'☕',c:'قهوة الصباح معاكم ☕',l:'18K'}];
-function nextReel(){ reelIdx=(reelIdx+1)%reels.length; document.getElementById('reelEmoji').innerText=reels[reelIdx].e; document.getElementById('reelCap').innerText=reels[reelIdx].c; document.getElementById('reelLikes').innerText=reels[reelIdx].l; }
-function likeReel(){ alert('❤️ تم الإعجاب بالريل'); }
-function openChat(name){ document.getElementById('chatBox').style.display='block'; document.getElementById('chatMsgs').innerHTML='<p><b>'+name+':</b> سلام، كيداير؟</p>'; }
-function sendChat(){ const v=document.getElementById('chatInput').value; if(!v) return; document.getElementById('chatMsgs').innerHTML+='<p><b>أنت:</b> '+v+'</p>'; document.getElementById('chatInput').value=''; }
-function createPage(){ const n=document.getElementById('pageName').value; if(!n) return alert('كتب اسم الصفحة'); document.getElementById('myPages').innerHTML+='<div class="pageCard"><div class="cover">📄</div><div class="body"><b>'+n+' ✅</b><p>صفحة جديدة - 0 متابع</p></div></div>'; alert('تم إنشاء الصفحة ✅'); }
-function openVideo(){ document.getElementById('m-video').classList.add('open'); }
-async function startCam(){ try{ const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true}); document.getElementById('cam').srcObject=s; alert('الكاميرا خدامة ✅ - دابا تقدر تسجل وتنشر'); }catch(e){ alert('رفضتي الكاميرا - قبل الإذن وحاول مرة أخرى'); } }
-function publishVideo(){ posts.unshift({name:'SHADOW ANGEL',time:'الآن',text:'🎥 فيديو جديد من الكاميرا الحقيقية!',likes:0,comments:0,bot:false,emoji:'🎥'}); save(); renderFeed(); closeModal('m-video'); show('home'); alert('تم نشر الفيديو ✅'); }
-function botNow(){ const arr=['💪 تحفيز: ما تستسلمش، كمل!','📰 عاجل: أخبار جديدة اليوم من المغرب','🏆 تحدي اليوم: دير 20 دقيقة رياضة!','🌟 أنت أقوى مما كتظن','📰 جديد: تكنولوجيا جديدة كتغير العالم'];
-  for(let i=0;i<5;i++){ posts.unshift({name:'Bot '+['Salma','Youssef','Aya'][i%3]+' '+(100+i),time:'الآن',text:arr[i],likes:Math.floor(Math.random()*200),comments:10,bot:true,emoji:'🤖'}); }
-  save(); renderFeed(); document.getElementById('statPosts').innerText=parseInt(document.getElementById('statPosts').innerText)+5; alert('تم نشر 5 بوسطات روبوت ✅'); }
-let botsOn=true; function toggleBots(){ botsOn=!botsOn; alert(botsOn?'تم تشغيل الروبوتات ✅':'تم إيقاف الروبوتات ⏸️'); }
-function clearBots(){ posts=posts.filter(p=>!p.bot); save(); renderFeed(); alert('تم حذف منشورات الروبوتات'); }
-renderFeed();
+
+async function doLogin(){
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const res = await fetch(API + '/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email,password})});
+  const d = await res.json();
+  if(!d.ok){ alert(d.msg); return; }
+  localStorage.setItem('maakly_user', JSON.stringify(d.user));
+  showHome();
+}
+
+function showHome(){
+  const user = JSON.parse(localStorage.getItem('maakly_user') || 'null');
+  if(!user) return;
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('regBox').classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');
+  document.getElementById('welcome').innerText = 'مرحبا ' + user.name + ' ❤️';
+  loadFeed();
+}
+
+function logout(){ localStorage.removeItem('maakly_user'); location.reload(); }
+
+function addPost(){
+  const t = document.getElementById('postText').value;
+  if(!t) return;
+  const user = JSON.parse(localStorage.getItem('maakly_user'));
+  const div = document.createElement('div');
+  div.className = 'post';
+  div.innerHTML = '<b>'+user.name+'</b><p>'+t+'</p>';
+  document.getElementById('feed').prepend(div);
+  document.getElementById('postText').value = '';
+}
+
+function loadFeed(){
+  document.getElementById('feed').innerHTML = '<div class="post"><b>رياضة المغرب ✅</b><p>مرحبا بيك في MAAKLY - ديما معاك ⚽</p></div>';
+}
+
+showHome();
 </script>
 </body>
 </html>
